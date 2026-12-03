@@ -198,7 +198,8 @@ header {
     background:#222c1f;
 }
 
-/* LATEST INFORMATION GUIDANCE BAR */
+/* LATEST INFORMATION BAR */
+
 .latest-info-bar {
     min-height:58px;
     padding:10px 25px;
@@ -214,9 +215,7 @@ header {
     text-align:center;
 }
 
-.latest-icon {
-    font-size:19px;
-}
+.latest-icon { font-size:19px; }
 
 .latest-info-title {
     color:var(--gold);
@@ -236,6 +235,8 @@ header {
     font-size:12px;
     font-weight:700;
 }
+
+/* CHAT */
 
 .chat {
     flex:1;
@@ -393,6 +394,8 @@ header {
     background:#172017;
 }
 
+/* WELCOME SCREEN */
+
 .welcome {
     min-height:100%;
     display:flex;
@@ -437,7 +440,8 @@ header {
     line-height:1.7;
 }
 
-/* ASTRA MILITARY RESPONSE LOADER */
+/* MILITARY RESPONSE LOADER */
+
 .typing {
     display:block;
     width:100%;
@@ -553,24 +557,7 @@ header {
     50% { opacity:.35; }
 }
 
-@media(max-width:600px) {
-    .mission-loader { padding:12px; }
-    .mission-heading { font-size:9px; }
-    .mission-track { height:55px; }
-    .mission-icon { font-size:29px; }
-    .mission-footer { font-size:9px; }
-
-    .latest-info-bar {
-        padding:10px 12px;
-        gap:6px;
-    }
-
-    .latest-info-title,
-    .latest-info-text,
-    .latest-example {
-        font-size:10px;
-    }
-}
+/* INPUT */
 
 .input-area {
     min-height:90px;
@@ -623,7 +610,32 @@ header {
     transform:translateY(-1px);
 }
 
-#sendButton:disabled { opacity:.5; cursor:not-allowed; transform:none; }
+#sendButton:disabled {
+    opacity:.5;
+    cursor:not-allowed;
+    transform:none;
+}
+
+/* MOBILE */
+
+@media(max-width:600px) {
+    .mission-loader { padding:12px; }
+    .mission-heading { font-size:9px; }
+    .mission-track { height:55px; }
+    .mission-icon { font-size:29px; }
+    .mission-footer { font-size:9px; }
+
+    .latest-info-bar {
+        padding:10px 12px;
+        gap:6px;
+    }
+
+    .latest-info-title,
+    .latest-info-text,
+    .latest-example {
+        font-size:10px;
+    }
+}
 
 @media(max-width:750px) {
     body { align-items:stretch; }
@@ -699,20 +711,13 @@ header {
         </div>
     </header>
 
-    <!-- REPLACES THE OLD ASTRA COMMAND / NDA / GAT NAVIGATION -->
     <div class="latest-info-bar">
         <span class="latest-icon">🌐</span>
         <span class="latest-info-title">WANT LATEST INFORMATION?</span>
-        <span class="latest-info-text">
-            Add the word
-        </span>
+        <span class="latest-info-text">Add the word</span>
         <span class="latest-example">"LATEST"</span>
-        <span class="latest-info-text">
-            to your question to request the latest updates.
-        </span>
-        <span class="latest-example">
-            Example: "Tell me the latest news about Indian Navy"
-        </span>
+        <span class="latest-info-text">to your question to request the latest updates.</span>
+        <span class="latest-example">Example: "Tell me the latest news about Indian Navy"</span>
     </div>
 
     <div class="chat" id="chat">
@@ -757,7 +762,7 @@ const newChatButton = document.getElementById("newChatButton");
 const statusText = document.getElementById("statusText");
 const welcome = document.getElementById("welcome");
 
-/* TEMPORARY SESSION MEMORY */
+/* SESSION ID */
 function createSessionId() {
     if (window.crypto && crypto.randomUUID) {
         return crypto.randomUUID();
@@ -780,6 +785,67 @@ if (!astraSessionId) {
 let conversationHistory = [];
 let isSending = false;
 
+/* AUTO REFRESH AFTER 5 MINUTES OF INACTIVITY */
+const IDLE_REFRESH_TIME = 5 * 60 * 1000;
+let idleRefreshTimer;
+let isRefreshing = false;
+
+function resetIdleRefreshTimer() {
+    clearTimeout(idleRefreshTimer);
+
+    if (isRefreshing) return;
+
+    idleRefreshTimer = setTimeout(async function() {
+
+        // Never refresh while ASTRA is generating an answer
+        if (isSending) {
+            resetIdleRefreshTimer();
+            return;
+        }
+
+        isRefreshing = true;
+
+        // Delete the old backend session if the endpoint is available
+        const oldSessionId = astraSessionId;
+
+        try {
+            await fetch(
+                API_BASE + "/api/session/" + encodeURIComponent(oldSessionId),
+                {
+                    method: "DELETE",
+                    keepalive: true
+                }
+            );
+        } catch (error) {
+            console.log("Session cleanup:", error);
+        }
+
+        // Delete browser-side conversation data
+        sessionStorage.removeItem("astra_session_id");
+        sessionStorage.removeItem("astra_conversation");
+        sessionStorage.removeItem("astra_draft");
+
+        // Reload with a new session
+        window.location.reload();
+
+    }, IDLE_REFRESH_TIME);
+}
+
+/* RESET TIMER WHEN USER INTERACTS */
+[
+    "mousemove",
+    "mousedown",
+    "keydown",
+    "touchstart",
+    "scroll",
+    "click",
+    "input"
+].forEach(function(eventName) {
+    document.addEventListener(eventName, resetIdleRefreshTimer, {
+        passive: true
+    });
+});
+
 /* MARKDOWN CONFIGURATION */
 if (window.marked) {
     marked.setOptions({
@@ -788,7 +854,19 @@ if (window.marked) {
     });
 }
 
-/* RENDER AI RESPONSE SAFELY */
+/* SAFE HTML */
+function escapeHTML(text) {
+    return String(text).replace(/[&<>"']/g, function(char) {
+        return {
+            "&": "&amp;",
+            "<": "&lt;",
+            ">": "&gt;",
+            '"': "&quot;",
+            "'": "&#039;"
+        }[char];
+    });
+}
+
 function renderAssistantText(text) {
     let html;
 
@@ -804,19 +882,7 @@ function renderAssistantText(text) {
     return html;
 }
 
-function escapeHTML(text) {
-    return String(text).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
-}
-
-/* ADD MESSAGE TO SCREEN */
+/* ADD MESSAGE */
 function addMessage(text, type) {
     if (welcome) {
         welcome.style.display = "none";
@@ -846,7 +912,7 @@ function addMessage(text, type) {
     }
 }
 
-/* REMEMBER MESSAGES */
+/* CONVERSATION MEMORY */
 function rememberMessage(role, content) {
     conversationHistory.push({
         role: role,
@@ -856,7 +922,7 @@ function rememberMessage(role, content) {
     conversationHistory = conversationHistory.slice(-30);
 }
 
-/* CLEAR SCREEN */
+/* CLEAR CHAT */
 function clearChatScreen() {
     chat.querySelectorAll(".message, .typing").forEach(function(element) {
         element.remove();
@@ -887,7 +953,7 @@ async function checkBackend() {
     }
 }
 
-/* TYPING INDICATOR */
+/* MILITARY LOADING ANIMATION */
 function createTyping() {
     const missions = [
         { name: "SU-30MKI AIR PATROL", icon: "✈️", type: "aircraft" },
@@ -922,6 +988,7 @@ function createTyping() {
 
     chat.appendChild(typing);
     chat.scrollTop = chat.scrollHeight;
+
     return typing;
 }
 
@@ -932,6 +999,7 @@ async function sendMessage() {
     if (!message || isSending) return;
 
     isSending = true;
+    resetIdleRefreshTimer();
 
     addMessage(message, "user");
     rememberMessage("user", message);
@@ -997,6 +1065,9 @@ async function sendMessage() {
         isSending = false;
 
         input.focus();
+
+        // Begin a fresh five-minute inactivity period
+        resetIdleRefreshTimer();
     }
 }
 
@@ -1029,6 +1100,8 @@ newChatButton.addEventListener("click", async function() {
 
     statusText.textContent = "SYSTEM ONLINE";
     input.focus();
+
+    resetIdleRefreshTimer();
 });
 
 /* SEND BUTTON */
@@ -1045,6 +1118,8 @@ input.addEventListener("keydown", function(event) {
 /* START ASTRA */
 checkBackend();
 input.focus();
+resetIdleRefreshTimer();
+
 </script>
 
 </body>
