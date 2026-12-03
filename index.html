@@ -8,15 +8,15 @@
 
 <script>
 window.MathJax = {
-    tex: {
-        inlineMath: [['\\(', '\\)'], ['$', '$']],
-        displayMath: [['\\[', '\\]'], ['$$', '$$']],
-        processEscapes: true
-    },
-    options: {
-        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
-    },
-    startup: { typeset: false }
+  tex: {
+    inlineMath: [['\\(', '\\)'], ['$', '$']],
+    displayMath: [['\\[', '\\]'], ['$$', '$$']],
+    processEscapes: true
+  },
+  options: {
+    skipHtmlTags: ['script','noscript','style','textarea','pre','code']
+  },
+  startup: { typeset: false }
 };
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
@@ -27,655 +27,810 @@ window.MathJax = {
 * { box-sizing:border-box; margin:0; padding:0; }
 
 :root {
-    --bg:#080b08;
-    --panel:#0d120e;
-    --border:#30382f;
-    --gold:#c5a75b;
-    --white:#f1f2ed;
-    --muted:#929a8d;
-    --green:#54c477;
+  --bg:#080b08;
+  --panel:#0d120e;
+  --border:#30382f;
+  --gold:#c5a75b;
+  --white:#f1f2ed;
+  --muted:#929a8d;
+  --green:#54c477;
 }
 
 body {
-    font-family:Inter,Arial,Helvetica,sans-serif;
-    background:
-        radial-gradient(circle at 50% 0%,rgba(93,111,67,.14),transparent 40%),
-        #080b08;
-    color:var(--white);
-    min-height:100vh;
-    display:flex;
-    justify-content:center;
-    align-items:center;
+  font-family:Inter,Arial,Helvetica,sans-serif;
+  background:
+    radial-gradient(circle at 50% 0%,rgba(93,111,67,.14),transparent 40%),
+    #080b08;
+  color:var(--white);
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
 }
 
 .app {
-    width:97%;
-    max-width:1450px;
-    height:94vh;
-    background:linear-gradient(145deg,rgba(16,22,16,.97),rgba(7,10,8,.98));
-    border:1px solid #3b4337;
-    border-radius:18px;
-    overflow:hidden;
-    display:flex;
-    flex-direction:column;
-    position:relative;
-    box-shadow:0 30px 100px rgba(0,0,0,.65);
+  width:97%;
+  max-width:1450px;
+  height:94vh;
+  background:linear-gradient(145deg,rgba(16,22,16,.97),rgba(7,10,8,.98));
+  border:1px solid #3b4337;
+  border-radius:18px;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  box-shadow:0 30px 100px rgba(0,0,0,.65);
 }
 
 .app::after {
-    content:"";
-    position:absolute;
-    inset:0;
-    pointer-events:none;
-    background-image:
-        linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
-        linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
-    background-size:45px 45px;
-    opacity:.18;
-    z-index:0;
-}
-
-.watermark {
-    position:absolute;
-    width:520px;
-    height:520px;
-    left:50%;
-    top:53%;
-    transform:translate(-50%,-50%);
-    background-image:url("logo.png");
-    background-size:contain;
-    background-position:center;
-    background-repeat:no-repeat;
-    opacity:.055;
-    filter:grayscale(100%) brightness(1.7);
-    pointer-events:none;
-    z-index:1;
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background-image:
+    linear-gradient(rgba(255,255,255,.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(255,255,255,.018) 1px,transparent 1px);
+  background-size:45px 45px;
+  opacity:.18;
+  z-index:0;
 }
 
 header {
-    min-height:105px;
-    padding:0 30px;
-    display:flex;
-    align-items:center;
-    justify-content:space-between;
-    background:linear-gradient(180deg,rgba(18,24,18,.98),rgba(10,14,10,.96));
-    border-bottom:1px solid #394236;
-    position:relative;
-    z-index:10;
+  min-height:90px;
+  padding:0 30px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:linear-gradient(180deg,rgba(18,24,18,.98),rgba(10,14,10,.96));
+  border-bottom:1px solid #394236;
+  position:relative;
+  z-index:10;
+  flex-shrink:0;
 }
 
-.brand { display:flex; align-items:center; gap:18px; }
+.brand { display:flex; align-items:center; gap:15px; }
 
 .brand-mark {
-    width:64px;
-    height:64px;
-    flex:0 0 64px;
-    display:block;
-    object-fit:contain;
-    border:0;
-    border-radius:50%;
-    background:transparent;
+  width:58px;
+  height:58px;
+  object-fit:contain;
+  border-radius:50%;
 }
 
 .brand-text { display:flex; flex-direction:column; gap:3px; }
 
 .astra {
-    font-size:31px;
-    font-weight:800;
-    letter-spacing:7px;
-    color:#f3f3ef;
+  font-size:29px;
+  font-weight:800;
+  letter-spacing:7px;
+  color:#f3f3ef;
 }
 
 .subtitle {
-    font-size:11px;
-    letter-spacing:2.8px;
-    color:var(--gold);
-    text-transform:uppercase;
+  font-size:10px;
+  letter-spacing:2px;
+  color:var(--gold);
+  text-transform:uppercase;
 }
 
 .header-right {
-    display:flex;
-    align-items:center;
-    gap:18px;
+  display:flex;
+  align-items:center;
+  gap:13px;
 }
 
-#downloadAppButton {
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    gap:8px;
-    padding:12px 17px;
-    background:linear-gradient(145deg,#c5a75b,#92743b);
-    color:#10130c;
-    border:1px solid #dfc47c;
-    border-radius:9px;
-    text-decoration:none;
-    font-size:13px;
-    font-weight:800;
-    letter-spacing:.5px;
-    white-space:nowrap;
-    box-shadow:0 0 15px rgba(197,167,91,.16);
-    transition:.2s;
+#downloadAppButton,.gold-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  gap:8px;
+  padding:12px 17px;
+  background:linear-gradient(145deg,#c5a75b,#92743b);
+  color:#10130c;
+  border:1px solid #dfc47c;
+  border-radius:9px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:800;
+  cursor:pointer;
+  transition:.2s;
 }
 
-#downloadAppButton:hover {
-    background:linear-gradient(145deg,#e0c77d,#c5a75b);
-    transform:translateY(-2px);
-    box-shadow:0 0 20px rgba(197,167,91,.35);
+#downloadAppButton:hover,.gold-button:hover {
+  background:linear-gradient(145deg,#e0c77d,#c5a75b);
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(197,167,91,.3);
 }
 
 .system-status {
-    display:flex;
-    align-items:center;
-    gap:8px;
-    color:#8fd49e;
-    font-size:13px;
-    letter-spacing:1px;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  color:#8fd49e;
+  font-size:12px;
+  letter-spacing:1px;
 }
 
 .status-dot {
-    width:8px;
-    height:8px;
-    border-radius:50%;
-    background:var(--green);
-    box-shadow:0 0 12px rgba(84,196,119,.8);
+  width:8px;
+  height:8px;
+  border-radius:50%;
+  background:var(--green);
+  box-shadow:0 0 12px rgba(84,196,119,.8);
 }
 
-#newChatButton {
-    padding:12px 19px;
-    background:linear-gradient(145deg,#1b241a,#111711);
-    color:#dddccf;
-    border:1px solid #4c5646;
-    border-radius:9px;
-    cursor:pointer;
-    font-size:14px;
-    transition:.2s;
+#newChatButton,#homeButton {
+  padding:11px 16px;
+  background:linear-gradient(145deg,#1b241a,#111711);
+  color:#dddccf;
+  border:1px solid #4c5646;
+  border-radius:9px;
+  cursor:pointer;
+  font-size:13px;
 }
 
-#newChatButton:hover {
-    border-color:var(--gold);
-    color:white;
-    background:#222c1f;
+#newChatButton:hover,#homeButton:hover {
+  border-color:var(--gold);
+  color:white;
 }
 
-/* LATEST INFORMATION BAR */
+.hidden { display:none !important; }
+
+/* HOME PAGE */
+
+#homePage {
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  position:relative;
+  z-index:2;
+  background:
+    radial-gradient(ellipse at 20% 45%,rgba(91,119,62,.19),transparent 48%),
+    radial-gradient(ellipse at 85% 80%,rgba(150,112,42,.10),transparent 42%);
+}
+
+.hero {
+  min-height:570px;
+  padding:50px 6%;
+  display:grid;
+  grid-template-columns:1fr 1.05fr;
+  align-items:center;
+  gap:25px;
+  position:relative;
+  overflow:hidden;
+}
+
+.hero::before {
+  content:"";
+  position:absolute;
+  inset:0;
+  opacity:.13;
+  background-image:
+    linear-gradient(rgba(197,167,91,.12) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(197,167,91,.12) 1px,transparent 1px);
+  background-size:55px 55px;
+  pointer-events:none;
+}
+
+.hero-copy {
+  position:relative;
+  z-index:3;
+  padding:20px 0;
+}
+
+.hero-label {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  font-weight:800;
+  margin-bottom:20px;
+}
+
+.hero-copy h1 {
+  font-size:clamp(45px,6vw,82px);
+  line-height:1.02;
+  letter-spacing:2px;
+  margin-bottom:20px;
+}
+
+.hero-copy h1 span { color:var(--gold); }
+
+.hero-copy p {
+  max-width:530px;
+  color:#b3bcae;
+  font-size:16px;
+  line-height:1.9;
+  margin-bottom:27px;
+}
+
+.hero-actions {
+  display:flex;
+  gap:13px;
+  flex-wrap:wrap;
+}
+
+.outline-button {
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  padding:12px 18px;
+  border:1px solid #657052;
+  color:#e5e8df;
+  border-radius:9px;
+  text-decoration:none;
+  font-size:13px;
+  font-weight:700;
+  transition:.2s;
+}
+
+.outline-button:hover {
+  border-color:var(--gold);
+  color:var(--gold);
+}
+
+.hero-note {
+  margin-top:25px;
+  color:#7f8979;
+  font-size:10px;
+  letter-spacing:2px;
+}
+
+/* SOLDIER ILLUSTRATION */
+
+.hero-art {
+  min-height:420px;
+  position:relative;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:2;
+}
+
+.art-glow {
+  position:absolute;
+  width:75%;
+  height:75%;
+  border-radius:50%;
+  background:radial-gradient(circle,rgba(126,153,76,.22),transparent 70%);
+  filter:blur(12px);
+}
+
+.soldier-svg {
+  width:min(100%,510px);
+  height:auto;
+  max-height:460px;
+  position:relative;
+  z-index:2;
+  filter:drop-shadow(0 15px 25px rgba(0,0,0,.6));
+}
+
+.flag {
+  position:absolute;
+  top:8%;
+  right:5%;
+  width:90px;
+  height:56px;
+  border:1px solid rgba(255,255,255,.3);
+  box-shadow:0 5px 15px #0008;
+  transform:rotate(5deg);
+  z-index:3;
+}
+
+.flag div { height:33.333%; }
+.flag .saffron { background:#ff9933; }
+.flag .white { background:#fff; position:relative; }
+.flag .green { background:#138808; }
+.flag .chakra {
+  position:absolute;
+  width:16px;
+  height:16px;
+  border:2px solid #000080;
+  border-radius:50%;
+  left:calc(50% - 8px);
+  top:calc(50% - 8px);
+}
+
+.jet {
+  position:absolute;
+  color:#d6c58f;
+  opacity:.65;
+  font-size:36px;
+  z-index:1;
+  animation:jetFloat 5s ease-in-out infinite;
+}
+
+.jet-one { top:13%; left:2%; transform:rotate(-15deg); }
+.jet-two { top:28%; right:0; font-size:27px; animation-delay:1.4s; }
+
+@keyframes jetFloat {
+  0%,100% { transform:translate(0,0) rotate(-12deg); }
+  50% { transform:translate(12px,-9px) rotate(-7deg); }
+}
+
+.ship {
+  position:absolute;
+  bottom:7%;
+  right:2%;
+  font-size:55px;
+  opacity:.65;
+  filter:drop-shadow(0 4px 10px #000);
+  animation:shipFloat 4s ease-in-out infinite;
+}
+
+@keyframes shipFloat {
+  0%,100% { transform:translateY(0); }
+  50% { transform:translateY(-6px); }
+}
+
+.hero-divider {
+  height:1px;
+  margin:0 6%;
+  background:linear-gradient(90deg,transparent,#5b6348,transparent);
+}
+
+.section {
+  padding:38px 6% 45px;
+  position:relative;
+  z-index:2;
+}
+
+.section-heading {
+  text-align:center;
+  color:var(--gold);
+  letter-spacing:3px;
+  font-size:12px;
+  margin-bottom:27px;
+}
+
+.feature-grid {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:17px;
+}
+
+.feature-card {
+  background:linear-gradient(145deg,rgba(24,34,23,.9),rgba(12,17,12,.95));
+  border:1px solid #354131;
+  border-radius:13px;
+  padding:23px;
+  transition:.25s;
+}
+
+.feature-card:hover {
+  transform:translateY(-5px);
+  border-color:#9b8249;
+}
+
+.feature-icon {
+  font-size:28px;
+  margin-bottom:13px;
+}
+
+.feature-card h3 {
+  color:#e2cc8a;
+  font-size:16px;
+  margin-bottom:9px;
+}
+
+.feature-card p {
+  color:#929d8e;
+  font-size:13px;
+  line-height:1.7;
+}
+
+.home-footer {
+  border-top:1px solid #30382f;
+  padding:22px;
+  text-align:center;
+  color:#778174;
+  font-size:11px;
+  letter-spacing:1px;
+}
+
+.home-footer strong { color:var(--gold); }
+
+/* CHAT AREA */
+
+#chatPage {
+  flex:1;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  position:relative;
+  z-index:2;
+}
 
 .latest-info-bar {
-    min-height:58px;
-    padding:10px 25px;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    gap:12px;
-    flex-wrap:wrap;
-    background:linear-gradient(90deg,#10170f,#1b2417,#10170f);
-    border-bottom:1px solid #394236;
-    position:relative;
-    z-index:8;
-    text-align:center;
+  min-height:55px;
+  padding:10px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:9px;
+  flex-wrap:wrap;
+  background:linear-gradient(90deg,#10170f,#1b2417,#10170f);
+  border-bottom:1px solid #394236;
+  text-align:center;
+  font-size:11px;
 }
 
-.latest-icon { font-size:19px; }
-
-.latest-info-title {
-    color:var(--gold);
-    font-size:11px;
-    font-weight:800;
-    letter-spacing:1.5px;
-}
-
-.latest-info-text {
-    color:#c4cbbb;
-    font-size:12px;
-    letter-spacing:.3px;
-}
-
-.latest-example {
-    color:#e5d39a;
-    font-size:12px;
-    font-weight:700;
-}
-
-/* CHAT */
+.latest-info-title,.latest-example { color:#e5d39a; font-weight:800; }
+.latest-info-text { color:#c4cbbb; }
 
 .chat {
-    flex:1;
-    overflow-y:auto;
-    padding:35px 32px 30px;
-    position:relative;
-    z-index:5;
-    scroll-behavior:smooth;
+  flex:1;
+  min-height:0;
+  overflow-y:auto;
+  padding:30px 32px;
+  scroll-behavior:smooth;
+  position:relative;
 }
 
 .chat::-webkit-scrollbar { width:8px; }
 .chat::-webkit-scrollbar-thumb { background:#30382f; border-radius:10px; }
 
+.welcome {
+  min-height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.welcome-content { position:relative; z-index:2; }
+
+.welcome-emblem {
+  width:150px;
+  height:150px;
+  object-fit:contain;
+  margin:0 auto 15px;
+  filter:drop-shadow(0 8px 22px rgba(197,167,91,.18));
+}
+
+.welcome h1 {
+  font-size:48px;
+  letter-spacing:10px;
+  margin-bottom:8px;
+}
+
+.welcome .tagline {
+  color:var(--gold);
+  font-size:11px;
+  letter-spacing:3px;
+  margin-bottom:15px;
+}
+
+.welcome p {
+  color:#929a8d;
+  font-size:14px;
+  max-width:500px;
+  line-height:1.8;
+}
+
 .message {
-    margin-bottom:27px;
-    display:flex;
-    animation:messageIn .22s ease;
-    position:relative;
+  margin-bottom:27px;
+  display:flex;
+  animation:messageIn .22s ease;
+  position:relative;
 }
 
 @keyframes messageIn {
-    from { opacity:0; transform:translateY(7px); }
-    to { opacity:1; transform:translateY(0); }
+  from { opacity:0; transform:translateY(7px); }
+  to { opacity:1; transform:translateY(0); }
 }
 
 .message.user { justify-content:flex-end; }
 
 .bubble {
-    max-width:85%;
-    padding:18px 21px;
-    border-radius:14px;
-    line-height:1.75;
-    overflow-wrap:anywhere;
-    font-size:16px;
-    position:relative;
+  max-width:85%;
+  padding:17px 20px;
+  border-radius:14px;
+  line-height:1.75;
+  overflow-wrap:anywhere;
+  font-size:15px;
 }
 
 .assistant .bubble {
-    background:linear-gradient(145deg,rgba(23,31,23,.97),rgba(15,21,16,.97));
-    border:1px solid #293329;
-    color:#e5e8df;
-    border-left:3px solid #667650;
-    border-bottom-left-radius:4px;
+  background:linear-gradient(145deg,rgba(23,31,23,.97),rgba(15,21,16,.97));
+  border:1px solid #293329;
+  color:#e5e8df;
+  border-left:3px solid #667650;
+  border-bottom-left-radius:4px;
 }
 
 .user .bubble {
-    background:linear-gradient(145deg,#3b523b,#2b402f);
-    border:1px solid #4d644c;
-    color:#f2f4ed;
-    border-bottom-right-radius:4px;
-    white-space:pre-wrap;
+  background:linear-gradient(145deg,#3b523b,#2b402f);
+  border:1px solid #4d644c;
+  color:#f2f4ed;
+  border-bottom-right-radius:4px;
+  white-space:pre-wrap;
 }
 
 .message.assistant::before {
-    content:"ASTRA";
-    position:absolute;
-    top:-17px;
-    left:4px;
-    font-size:9px;
-    letter-spacing:1.5px;
-    color:#77846b;
+  content:"ASTRA";
+  position:absolute;
+  top:-17px;
+  left:4px;
+  font-size:9px;
+  letter-spacing:1.5px;
+  color:#77846b;
 }
 
 .assistant .bubble p { margin:0 0 13px; }
 .assistant .bubble p:last-child { margin-bottom:0; }
 
-.assistant .bubble h1,
-.assistant .bubble h2,
-.assistant .bubble h3,
-.assistant .bubble h4 {
-    color:#e0c77d;
-    margin:18px 0 10px;
-    line-height:1.4;
+.assistant .bubble h1,.assistant .bubble h2,
+.assistant .bubble h3,.assistant .bubble h4 {
+  color:#e0c77d;
+  margin:18px 0 10px;
+  line-height:1.4;
 }
 
 .assistant .bubble h1 { font-size:23px; }
 .assistant .bubble h2 { font-size:20px; }
 .assistant .bubble h3 { font-size:18px; }
 
-.assistant .bubble ul,
-.assistant .bubble ol {
-    padding-left:25px;
-    margin:10px 0 15px;
+.assistant .bubble ul,.assistant .bubble ol {
+  padding-left:25px;
+  margin:10px 0 15px;
 }
 
 .assistant .bubble li { margin:6px 0; }
 .assistant .bubble strong { color:#e0c77d; }
 
 .assistant .bubble blockquote {
-    border-left:3px solid var(--gold);
-    padding:8px 13px;
-    margin:12px 0;
-    background:rgba(197,167,91,.07);
+  border-left:3px solid var(--gold);
+  padding:8px 13px;
+  margin:12px 0;
+  background:rgba(197,167,91,.07);
 }
 
 .assistant .bubble code {
-    background:#080d08;
-    padding:3px 6px;
-    border-radius:5px;
-    color:#d8c17e;
+  background:#080d08;
+  padding:3px 6px;
+  border-radius:5px;
+  color:#d8c17e;
 }
 
 .assistant .bubble pre {
-    background:#080d08;
-    padding:14px;
-    border-radius:8px;
-    overflow-x:auto;
-    margin:12px 0;
+  background:#080d08;
+  padding:14px;
+  border-radius:8px;
+  overflow-x:auto;
+  margin:12px 0;
 }
 
 .assistant .bubble pre code {
-    padding:0;
-    background:transparent;
-    color:#d8e4ce;
+  padding:0;
+  background:transparent;
+  color:#d8e4ce;
 }
 
 .assistant .bubble a { color:#d9bd6d; }
-
 .assistant .bubble hr {
-    border:0;
-    border-top:1px solid #394236;
-    margin:15px 0;
+  border:0;
+  border-top:1px solid #394236;
+  margin:15px 0;
 }
 
-.assistant .bubble mjx-container {
-    color:#f1e6c3 !important;
-    max-width:100%;
-}
-
+.assistant .bubble mjx-container { color:#f1e6c3 !important; }
 .assistant .bubble mjx-container[display="true"] {
-    display:block;
-    overflow-x:auto;
-    overflow-y:hidden;
-    padding:13px 8px;
-    margin:15px 0 !important;
-    background:rgba(0,0,0,.20);
-    border-radius:8px;
+  display:block;
+  overflow-x:auto;
+  padding:13px 8px;
+  margin:15px 0 !important;
+  background:rgba(0,0,0,.20);
+  border-radius:8px;
 }
 
 .assistant .bubble table {
-    border-collapse:collapse;
-    width:100%;
-    margin:12px 0;
+  border-collapse:collapse;
+  width:100%;
+  margin:12px 0;
 }
 
-.assistant .bubble th,
-.assistant .bubble td {
-    border:1px solid #394236;
-    padding:9px;
-    text-align:left;
+.assistant .bubble th,.assistant .bubble td {
+  border:1px solid #394236;
+  padding:9px;
+  text-align:left;
 }
 
-.assistant .bubble th {
-    color:#e0c77d;
-    background:#172017;
-}
+.assistant .bubble th { color:#e0c77d; background:#172017; }
 
-/* WELCOME SCREEN */
-
-.welcome {
-    min-height:100%;
-    display:flex;
-    align-items:center;
-    justify-content:center;
-    text-align:center;
-}
-
-.welcome-content { position:relative; z-index:3; }
-
-.welcome-emblem {
-    width:190px;
-    height:190px;
-    display:block;
-    object-fit:contain;
-    margin:0 auto 20px;
-    border:0;
-    border-radius:50%;
-    background:transparent;
-    filter:drop-shadow(0 8px 22px rgba(197,167,91,.18));
-}
-
-.welcome h1 {
-    font-size:52px;
-    letter-spacing:11px;
-    margin-bottom:9px;
-    color:#f1f2ed;
-}
-
-.welcome .tagline {
-    color:var(--gold);
-    font-size:12px;
-    letter-spacing:3px;
-    text-transform:uppercase;
-    margin-bottom:17px;
-}
-
-.welcome p {
-    color:#788174;
-    font-size:15px;
-    max-width:520px;
-    line-height:1.7;
-}
-
-/* MILITARY RESPONSE LOADER */
+/* MILITARY LOADER */
 
 .typing {
-    display:block;
-    width:100%;
-    max-width:650px;
-    margin:0 0 22px;
-    color:#aab39f;
-    animation:messageIn .22s ease;
+  display:block;
+  width:100%;
+  max-width:650px;
+  margin:0 0 22px;
+  color:#aab39f;
 }
 
 .mission-loader {
-    width:100%;
-    padding:15px 17px;
-    overflow:hidden;
-    background:linear-gradient(100deg,rgba(13,23,15,.98),rgba(25,37,24,.98),rgba(13,23,15,.98));
-    border:1px solid #52613e;
-    border-radius:13px;
-    box-shadow:0 0 22px rgba(116,153,75,.12);
+  width:100%;
+  padding:15px 17px;
+  overflow:hidden;
+  background:linear-gradient(100deg,rgba(13,23,15,.98),rgba(25,37,24,.98),rgba(13,23,15,.98));
+  border:1px solid #52613e;
+  border-radius:13px;
 }
 
-.mission-heading,
-.mission-footer {
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-    gap:10px;
+.mission-heading,.mission-footer {
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:10px;
 }
 
 .mission-heading {
-    margin-bottom:13px;
-    color:#d4b96a;
-    font-size:10px;
-    letter-spacing:1.8px;
-    font-weight:700;
+  margin-bottom:13px;
+  color:#d4b96a;
+  font-size:10px;
+  letter-spacing:1.8px;
+  font-weight:700;
 }
 
 .mission-live {
-    color:#72d68d;
-    white-space:nowrap;
-    animation:missionPulse 1.2s infinite;
+  color:#72d68d;
+  animation:missionPulse 1.2s infinite;
 }
 
 .mission-track {
-    height:65px;
-    position:relative;
-    overflow:hidden;
-    border-bottom:1px solid #46543b;
-    background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(197,167,91,.08) 39px 40px);
+  height:65px;
+  position:relative;
+  overflow:hidden;
+  border-bottom:1px solid #46543b;
 }
 
 .mission-track::before {
-    content:"";
-    position:absolute;
-    left:0;
-    right:0;
-    top:31px;
-    border-top:1px dashed rgba(197,167,91,.2);
+  content:"";
+  position:absolute;
+  left:0; right:0; top:31px;
+  border-top:1px dashed rgba(197,167,91,.2);
 }
 
 .mission-vehicle {
-    position:absolute;
-    left:-130px;
-    top:7px;
-    z-index:1;
-    display:flex;
-    align-items:center;
-    gap:9px;
-    white-space:nowrap;
-    animation:astraMissionMove 5s linear infinite;
-    filter:drop-shadow(0 0 8px rgba(220,190,100,.45));
+  position:absolute;
+  left:-130px;
+  top:7px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  white-space:nowrap;
+  animation:astraMissionMove 5s linear infinite;
 }
 
 .mission-vehicle.aircraft { animation-duration:4.2s; }
 .mission-vehicle.warship { top:10px; animation-duration:7s; }
-
-.mission-icon { font-size:35px; line-height:1; }
+.mission-icon { font-size:35px; }
 .mission-name { color:#e4d39b; font-size:9px; letter-spacing:1px; }
 
 @keyframes astraMissionMove {
-    from { left:-130px; }
-    to { left:calc(100% + 130px); }
+  from { left:-130px; }
+  to { left:calc(100% + 130px); }
 }
 
-.mission-footer {
-    margin-top:11px;
-    color:#aab39f;
-    font-size:10px;
-}
+.mission-footer { margin-top:11px; color:#aab39f; font-size:10px; }
 
 .mission-progress {
-    height:3px;
-    margin-top:12px;
-    overflow:hidden;
-    border-radius:5px;
-    background:#283427;
+  height:3px;
+  margin-top:12px;
+  overflow:hidden;
+  background:#283427;
 }
 
 .mission-progress::after {
-    content:"";
-    display:block;
-    width:35%;
-    height:100%;
-    background:#c5a75b;
-    box-shadow:0 0 10px #c5a75b;
-    animation:missionProgress 1.7s ease-in-out infinite;
+  content:"";
+  display:block;
+  width:35%;
+  height:100%;
+  background:#c5a75b;
+  animation:missionProgress 1.7s ease-in-out infinite;
 }
 
 @keyframes missionProgress {
-    from { transform:translateX(-110%); }
-    to { transform:translateX(310%); }
+  from { transform:translateX(-110%); }
+  to { transform:translateX(310%); }
 }
 
-@keyframes missionPulse {
-    50% { opacity:.35; }
-}
+@keyframes missionPulse { 50% { opacity:.35; } }
 
-/* INPUT */
+/* CHAT INPUT */
 
 .input-area {
-    min-height:90px;
-    padding:15px 20px;
-    display:flex;
-    gap:11px;
-    background:linear-gradient(180deg,#0b100b,#090d09);
-    border-top:1px solid #30382f;
-    position:relative;
-    z-index:10;
+  min-height:85px;
+  padding:13px 20px;
+  display:flex;
+  gap:11px;
+  background:linear-gradient(180deg,#0b100b,#090d09);
+  border-top:1px solid #30382f;
 }
 
-.input-wrap { flex:1; position:relative; }
+.input-wrap { flex:1; }
 
 #messageInput {
-    width:100%;
-    height:58px;
-    background:#0c120d;
-    color:#f1f2ed;
-    border:1px solid #394538;
-    border-radius:11px;
-    padding:0 18px;
-    outline:none;
-    font-size:16px;
-    transition:.2s;
+  width:100%;
+  height:56px;
+  background:#0c120d;
+  color:#f1f2ed;
+  border:1px solid #394538;
+  border-radius:11px;
+  padding:0 18px;
+  outline:none;
+  font-size:15px;
 }
 
 #messageInput::placeholder { color:#697267; }
-
-#messageInput:focus {
-    border-color:#687953;
-    box-shadow:0 0 0 3px rgba(104,121,83,.08);
-}
+#messageInput:focus { border-color:#687953; }
 
 #sendButton {
-    height:58px;
-    min-width:105px;
-    border:1px solid #77643a;
-    border-radius:11px;
-    background:linear-gradient(145deg,#77643a,#5c4c2d);
-    color:#fff8df;
-    font-size:15px;
-    font-weight:600;
-    cursor:pointer;
-    transition:.2s;
+  height:56px;
+  min-width:100px;
+  border:1px solid #77643a;
+  border-radius:11px;
+  background:linear-gradient(145deg,#77643a,#5c4c2d);
+  color:#fff8df;
+  font-size:14px;
+  font-weight:700;
+  cursor:pointer;
 }
 
-#sendButton:hover {
-    background:linear-gradient(145deg,#8c7645,#6d5a34);
-    transform:translateY(-1px);
-}
+#sendButton:disabled { opacity:.5; cursor:not-allowed; }
 
-#sendButton:disabled {
-    opacity:.5;
-    cursor:not-allowed;
-    transform:none;
+@media(max-width:850px) {
+  .hero { grid-template-columns:1fr 1fr; padding:35px 4%; }
+  .hero-copy h1 { font-size:50px; }
+  .hero-art { min-height:350px; }
+  .feature-grid { grid-template-columns:repeat(2,1fr); }
+  .system-status { display:none; }
 }
-
-/* MOBILE */
 
 @media(max-width:600px) {
-    .mission-loader { padding:12px; }
-    .mission-heading { font-size:9px; }
-    .mission-track { height:55px; }
-    .mission-icon { font-size:29px; }
-    .mission-footer { font-size:9px; }
+  body { align-items:stretch; }
+  .app {
+    width:100%;
+    height:100vh;
+    height:100dvh;
+    border-radius:0;
+  }
 
-    .latest-info-bar {
-        padding:10px 12px;
-        gap:6px;
-    }
+  header { min-height:75px; padding:0 10px; gap:6px; }
+  .brand { gap:7px; }
+  .brand-mark { width:40px; height:40px; }
+  .astra { font-size:20px; letter-spacing:4px; }
+  .subtitle { font-size:7px; letter-spacing:1px; }
+  .header-right { gap:6px; }
+  #downloadAppButton { padding:9px 8px; font-size:9px; }
+  #newChatButton,#homeButton { padding:8px; font-size:10px; }
 
-    .latest-info-title,
-    .latest-info-text,
-    .latest-example {
-        font-size:10px;
-    }
-}
+  .hero {
+    grid-template-columns:1fr;
+    padding:35px 7% 20px;
+    text-align:center;
+    gap:0;
+  }
 
-@media(max-width:750px) {
-    body { align-items:stretch; }
+  .hero-copy { padding:10px 0 0; }
+  .hero-copy h1 { font-size:48px; }
+  .hero-copy p { font-size:14px; margin-left:auto; margin-right:auto; }
+  .hero-actions { justify-content:center; }
+  .hero-art { min-height:310px; }
+  .soldier-svg { max-height:310px; }
+  .flag { width:65px; height:41px; }
+  .ship { font-size:38px; }
+  .jet { font-size:25px; }
 
-    .app {
-        width:100%;
-        height:100vh;
-        height:100dvh;
-        border-radius:0;
-    }
-
-    header {
-        min-height:82px;
-        padding:0 12px;
-        gap:8px;
-    }
-
-    .brand-mark { width:44px; height:44px; flex-basis:44px; }
-    .brand { gap:8px; }
-    .astra { font-size:21px; letter-spacing:4px; }
-    .subtitle { font-size:7px; letter-spacing:1px; }
-    .header-right { gap:7px; }
-    .system-status { display:none; }
-
-    #downloadAppButton {
-        padding:10px 9px;
-        font-size:10px;
-        gap:4px;
-    }
-
-    #newChatButton { padding:9px 9px; font-size:11px; }
-
-    .chat { padding:28px 15px; }
-    .bubble { max-width:95%; font-size:15px; }
-    .welcome-emblem { width:135px; height:135px; }
-    .welcome h1 { font-size:40px; letter-spacing:7px; }
-    .watermark { width:350px; height:350px; }
-    .input-area { padding:11px; }
-    #messageInput { height:53px; font-size:15px; }
-    #sendButton { height:53px; min-width:72px; }
+  .feature-grid { grid-template-columns:1fr; }
+  .section { padding:28px 7%; }
+  .latest-info-bar { padding:9px; gap:5px; font-size:9px; }
+  .chat { padding:25px 13px; }
+  .bubble { max-width:95%; font-size:14px; }
+  .welcome-emblem { width:120px; height:120px; }
+  .welcome h1 { font-size:38px; letter-spacing:6px; }
+  .input-area { padding:10px; }
+  #messageInput { height:52px; font-size:14px; }
+  #sendButton { height:52px; min-width:68px; }
 }
 </style>
 </head>
@@ -683,75 +838,300 @@ header {
 <body>
 <div class="app">
 
-    <div class="watermark"></div>
+<header>
+  <div class="brand">
+    <img class="brand-mark" src="./logo.png" alt="Officers Career Academy Pune">
+    <div class="brand-text">
+      <div class="astra">ASTRA</div>
+      <div class="subtitle">OCA • NDA PREPARATION AI</div>
+    </div>
+  </div>
 
-    <header>
-        <div class="brand">
-            <img class="brand-mark" src="./logo.png" alt="Officers Career Academy Pune emblem">
-            <div class="brand-text">
-                <div class="astra">ASTRA</div>
-                <div class="subtitle">OCA • NDA PREPARATION AI</div>
-            </div>
-        </div>
+  <div class="header-right">
+    <a id="downloadAppButton"
+       href="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk">
+      📲 DOWNLOAD APP
+    </a>
 
-        <div class="header-right">
-            <a
-                id="downloadAppButton"
-                href="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk"
-                title="Download ASTRA Android App">
-                📲 DOWNLOAD APP
-            </a>
-
-            <div class="system-status">
-                <span class="status-dot"></span>
-                <span id="statusText">CONNECTING...</span>
-            </div>
-
-            <button id="newChatButton">+ New Chat</button>
-        </div>
-    </header>
-
-    <div class="latest-info-bar">
-        <span class="latest-icon">🌐</span>
-        <span class="latest-info-title">WANT LATEST INFORMATION?</span>
-        <span class="latest-info-text">Add the word</span>
-        <span class="latest-example">"LATEST"</span>
-        <span class="latest-info-text">to your question to request the latest updates.</span>
-        <span class="latest-example">Example: "Tell me the latest news about Indian Navy"</span>
+    <div class="system-status">
+      <span class="status-dot"></span>
+      <span id="statusText">CONNECTING...</span>
     </div>
 
-    <div class="chat" id="chat">
-        <div class="welcome" id="welcome">
-            <div class="welcome-content">
-                <img class="welcome-emblem" src="./logo.png" alt="Officers Career Academy Pune emblem">
-                <h1>ASTRA</h1>
-                <div class="tagline">NDA PREPARATION AI</div>
-                <p>
-                    Your intelligent academic assistant
-                    for NDA preparation, mathematics,
-                    GAT, current affairs and defence studies.
-                    Ask me anything to get started.
-                </p>
-            </div>
-        </div>
+    <button id="homeButton" class="hidden">⌂ HOME</button>
+    <button id="newChatButton" class="hidden">+ New Chat</button>
+  </div>
+</header>
+
+<!-- HOME PAGE -->
+<main id="homePage">
+
+  <section class="hero">
+
+    <div class="hero-copy">
+      <div class="hero-label">OFFICERS CAREER ACADEMY • PUNE</div>
+
+      <h1>YOUR MISSION.<br><span>YOUR FUTURE.</span></h1>
+
+      <p>
+        Meet ASTRA, your intelligent AI companion for NDA preparation,
+        mathematics, GAT, current affairs, defence knowledge and learning.
+        Prepare smarter. Learn faster. Move closer to your goals.
+      </p>
+
+      <div class="hero-actions">
+        <button class="gold-button" id="startChatButton">
+          START CHATTING &nbsp; →
+        </button>
+
+        <a class="outline-button"
+           href="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk">
+          📲 DOWNLOAD APP
+        </a>
+      </div>
+
+      <div class="hero-note">
+        DISCIPLINE • KNOWLEDGE • COURAGE • EXCELLENCE
+      </div>
     </div>
 
-    <div class="input-area">
-        <div class="input-wrap">
-            <input
-                id="messageInput"
-                type="text"
-                placeholder="Enter your question for ASTRA..."
-                autocomplete="off"
-            >
-        </div>
-        <button id="sendButton">SEND</button>
+    <div class="hero-art">
+      <div class="art-glow"></div>
+
+      <div class="flag" aria-label="Indian flag">
+        <div class="saffron"></div>
+        <div class="white"><span class="chakra"></span></div>
+        <div class="green"></div>
+      </div>
+
+      <span class="jet jet-one">✈</span>
+      <span class="jet jet-two">✈</span>
+
+      <!-- Original inline soldier illustration -->
+      <svg class="soldier-svg" viewBox="0 0 500 500"
+           xmlns="http://www.w3.org/2000/svg"
+           role="img" aria-label="Illustration of an Indian defence soldier">
+
+        <defs>
+          <linearGradient id="uniform" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#71804a"/>
+            <stop offset=".5" stop-color="#34452d"/>
+            <stop offset="1" stop-color="#18271c"/>
+          </linearGradient>
+          <linearGradient id="skin" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#d6a77b"/>
+            <stop offset="1" stop-color="#875b3c"/>
+          </linearGradient>
+          <linearGradient id="helmet" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#89935b"/>
+            <stop offset="1" stop-color="#303c29"/>
+          </linearGradient>
+        </defs>
+
+        <!-- Ground / shadow -->
+        <ellipse cx="252" cy="467" rx="170" ry="18" fill="#000" opacity=".5"/>
+
+        <!-- Backpack -->
+        <path d="M305 190 Q370 180 385 245 L390 365 L322 376 L294 265Z"
+              fill="#263727" stroke="#89905d" stroke-width="5"/>
+        <path d="M340 215 L365 222 L367 325 L335 337Z"
+              fill="#53603c"/>
+
+        <!-- Body -->
+        <path d="M155 210 Q205 185 285 205 L340 275
+                 L320 445 L150 445 L130 280Z"
+              fill="url(#uniform)" stroke="#9a9a63" stroke-width="5"/>
+
+        <!-- Uniform details -->
+        <path d="M170 224 L235 275 L290 218" fill="none"
+              stroke="#a2a16b" stroke-width="8"/>
+        <path d="M175 282 L215 305 L205 357 L162 344Z"
+              fill="#485637" stroke="#a1a16b" stroke-width="3"/>
+        <path d="M264 282 L310 303 L300 355 L255 347Z"
+              fill="#485637" stroke="#a1a16b" stroke-width="3"/>
+        <path d="M225 278 L245 278 L250 440 L218 440Z"
+              fill="#28382a"/>
+
+        <!-- Shoulder straps -->
+        <path d="M175 212 L204 278 M292 212 L269 278"
+              stroke="#b0a06a" stroke-width="12" fill="none"/>
+
+        <!-- Neck -->
+        <path d="M212 175 L211 220 Q246 245 278 218 L270 174Z"
+              fill="url(#skin)"/>
+
+        <!-- Face -->
+        <path d="M191 95 Q197 55 250 57 Q307 60 310 112
+                 L298 177 Q282 210 249 210 Q215 205 198 175Z"
+              fill="url(#skin)" stroke="#493629" stroke-width="3"/>
+
+        <!-- Ears -->
+        <ellipse cx="193" cy="145" rx="12" ry="21" fill="#a87350"/>
+        <ellipse cx="308" cy="145" rx="12" ry="21" fill="#a87350"/>
+
+        <!-- Helmet -->
+        <path d="M174 124 Q166 43 247 34 Q329 40 325 124
+                 L305 139 Q250 118 193 139Z"
+              fill="url(#helmet)" stroke="#b3a66b" stroke-width="5"/>
+        <path d="M168 121 Q246 105 331 121 L325 137
+                 Q248 124 175 140Z"
+              fill="#263323" stroke="#b0a16b" stroke-width="4"/>
+        <path d="M238 44 L258 44 L263 113 L234 113Z"
+              fill="#9a9b64" opacity=".45"/>
+
+        <!-- Eyes / face details -->
+        <path d="M211 139 Q226 132 238 139 M266 139 Q280 132 293 139"
+              fill="none" stroke="#38291e" stroke-width="5"
+              stroke-linecap="round"/>
+        <circle cx="226" cy="145" r="4" fill="#211b17"/>
+        <circle cx="279" cy="145" r="4" fill="#211b17"/>
+        <path d="M252 144 L246 168 L258 170"
+              fill="none" stroke="#754b35" stroke-width="4"/>
+        <path d="M231 185 Q250 194 272 184"
+              fill="none" stroke="#543728" stroke-width="4"/>
+
+        <!-- Arms -->
+        <path d="M153 225 Q112 245 100 310 L135 343
+                 L184 278Z"
+              fill="url(#uniform)" stroke="#8f9660" stroke-width="5"/>
+        <path d="M320 225 Q365 247 372 310 L341 344
+                 L295 276Z"
+              fill="url(#uniform)" stroke="#8f9660" stroke-width="5"/>
+
+        <!-- Hands -->
+        <path d="M101 302 Q76 312 83 340 L110 363
+                 Q132 361 143 337 L128 313Z"
+              fill="url(#skin)"/>
+        <path d="M372 302 Q395 313 389 340 L363 363
+                 Q342 360 331 337 L347 313Z"
+              fill="url(#skin)"/>
+
+        <!-- Rifle -->
+        <g transform="rotate(-17 245 300)">
+          <rect x="230" y="190" width="18" height="235" rx="4"
+                fill="#171b16" stroke="#9d9666" stroke-width="3"/>
+          <rect x="215" y="250" width="48" height="15" rx="3"
+                fill="#31392b"/>
+          <rect x="237" y="175" width="5" height="70" fill="#8c8b67"/>
+          <rect x="235" y="415" width="10" height="35" fill="#262a21"/>
+          <rect x="207" y="275" width="55" height="13" rx="3" fill="#111711"/>
+        </g>
+
+        <!-- Chest insignia -->
+        <path d="M242 302 L252 284 L262 302 L252 320Z"
+              fill="#c5a75b" stroke="#f0d98b" stroke-width="2"/>
+        <circle cx="252" cy="302" r="4" fill="#263323"/>
+
+        <!-- Belt -->
+        <path d="M151 390 Q238 407 323 390 L322 412
+                 Q236 430 151 412Z"
+              fill="#1a2118" stroke="#9d9666" stroke-width="4"/>
+        <rect x="236" y="393" width="30" height="27"
+              fill="#a58a4b" stroke="#e0c77d" stroke-width="3"/>
+
+        <!-- Lower uniform -->
+        <path d="M160 418 L235 420 L220 467 L150 467Z"
+              fill="#35452e" stroke="#777d51" stroke-width="4"/>
+        <path d="M267 420 L315 416 L350 467 L275 467Z"
+              fill="#35452e" stroke="#777d51" stroke-width="4"/>
+      </svg>
+
+      <div class="ship">🚢</div>
     </div>
+  </section>
+
+  <div class="hero-divider"></div>
+
+  <section class="section">
+    <div class="section-heading">YOUR AI MISSION SUPPORT SYSTEM</div>
+
+    <div class="feature-grid">
+      <div class="feature-card">
+        <div class="feature-icon">🎯</div>
+        <h3>NDA Preparation</h3>
+        <p>Get help with NDA subjects, concepts, practice questions and preparation.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">📐</div>
+        <h3>Mathematics & Science</h3>
+        <p>Understand difficult topics with clear explanations and step-by-step solutions.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🌐</div>
+        <h3>Current Affairs</h3>
+        <p>Ask for the latest information and updates using ASTRA's web search feature.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">🛡️</div>
+        <h3>Defence Knowledge</h3>
+        <p>Explore the Indian Army, Navy, Air Force, ranks, equipment and defence topics.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">💻</div>
+        <h3>Technology & Coding</h3>
+        <p>Learn programming, AI, computers and modern technology with guidance.</p>
+      </div>
+
+      <div class="feature-card">
+        <div class="feature-icon">⚡</div>
+        <h3>Instant AI Assistance</h3>
+        <p>Ask questions, explore ideas and get help whenever you need it.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="home-footer">
+    <strong>ASTRA</strong> • OFFICERS CAREER ACADEMY, PUNE
+    <br><br>
+    © 2026 ASTRA. ALL RIGHTS RESERVED.
+  </footer>
+</main>
+
+<!-- EXISTING CHAT PAGE -->
+<section id="chatPage" class="hidden">
+
+  <div class="latest-info-bar">
+    <span>🌐</span>
+    <span class="latest-info-title">WANT LATEST INFORMATION?</span>
+    <span class="latest-info-text">Add the word</span>
+    <span class="latest-example">"LATEST"</span>
+    <span class="latest-info-text">to your question.</span>
+    <span class="latest-example">Example: "Tell me the latest news about Indian Navy"</span>
+  </div>
+
+  <div class="chat" id="chat">
+    <div class="welcome" id="welcome">
+      <div class="welcome-content">
+        <img class="welcome-emblem" src="./logo.png" alt="OCA logo">
+        <h1>ASTRA</h1>
+        <div class="tagline">NDA PREPARATION AI</div>
+        <p>
+          Your intelligent academic assistant for NDA preparation,
+          mathematics, GAT, current affairs and defence studies.
+          Ask me anything to get started.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <div class="input-area">
+    <div class="input-wrap">
+      <input id="messageInput" type="text"
+             placeholder="Enter your question for ASTRA..."
+             autocomplete="off">
+    </div>
+    <button id="sendButton">SEND</button>
+  </div>
+</section>
 
 </div>
 
 <script>
-/* ASTRA BACKEND */
+/* BACKEND */
 const API_BASE = "https://astra-backend-2hac.onrender.com";
 
 /* ELEMENTS */
@@ -759,367 +1139,306 @@ const chat = document.getElementById("chat");
 const input = document.getElementById("messageInput");
 const sendButton = document.getElementById("sendButton");
 const newChatButton = document.getElementById("newChatButton");
+const homeButton = document.getElementById("homeButton");
+const startChatButton = document.getElementById("startChatButton");
+const homePage = document.getElementById("homePage");
+const chatPage = document.getElementById("chatPage");
 const statusText = document.getElementById("statusText");
 const welcome = document.getElementById("welcome");
 
-/* SESSION ID */
+/* SESSION */
 function createSessionId() {
-    if (window.crypto && crypto.randomUUID) {
-        return crypto.randomUUID();
-    }
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
 
-    return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, function(c) {
-        const r = Math.random() * 16 | 0;
-        const v = c === "x" ? r : (r & 0x3 | 0x8);
-        return v.toString(16);
-    });
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,c => {
+    const r = Math.random()*16|0;
+    return (c==="x" ? r : (r&3|8)).toString(16);
+  });
 }
 
 let astraSessionId = sessionStorage.getItem("astra_session_id");
 
 if (!astraSessionId) {
-    astraSessionId = createSessionId();
-    sessionStorage.setItem("astra_session_id", astraSessionId);
+  astraSessionId = createSessionId();
+  sessionStorage.setItem("astra_session_id",astraSessionId);
 }
 
 let conversationHistory = [];
 let isSending = false;
 
-/* AUTO REFRESH AFTER 5 MINUTES OF INACTIVITY */
-const IDLE_REFRESH_TIME = 5 * 60 * 1000;
+/* PAGE NAVIGATION */
+function openChat() {
+  homePage.classList.add("hidden");
+  chatPage.classList.remove("hidden");
+  newChatButton.classList.remove("hidden");
+  homeButton.classList.remove("hidden");
+  input.focus();
+  resetIdleRefreshTimer();
+}
+
+function openHome() {
+  if (isSending) return;
+  chatPage.classList.add("hidden");
+  homePage.classList.remove("hidden");
+  newChatButton.classList.add("hidden");
+  homeButton.classList.add("hidden");
+  resetIdleRefreshTimer();
+}
+
+startChatButton.addEventListener("click",openChat);
+homeButton.addEventListener("click",openHome);
+
+/* INACTIVITY REFRESH */
+const IDLE_REFRESH_TIME = 5*60*1000;
 let idleRefreshTimer;
 let isRefreshing = false;
 
 function resetIdleRefreshTimer() {
-    clearTimeout(idleRefreshTimer);
+  clearTimeout(idleRefreshTimer);
+  if (isRefreshing) return;
 
-    if (isRefreshing) return;
+  idleRefreshTimer = setTimeout(async function() {
+    if (isSending) {
+      resetIdleRefreshTimer();
+      return;
+    }
 
-    idleRefreshTimer = setTimeout(async function() {
+    isRefreshing = true;
+    const oldSessionId = astraSessionId;
 
-        // Never refresh while ASTRA is generating an answer
-        if (isSending) {
-            resetIdleRefreshTimer();
-            return;
-        }
+    try {
+      await Promise.race([
+        fetch(API_BASE+"/api/session/"+encodeURIComponent(oldSessionId), {
+          method:"DELETE",
+          keepalive:true
+        }),
+        new Promise(resolve => setTimeout(resolve,1500))
+      ]);
+    } catch(error) {
+      console.log("Session cleanup:",error);
+    }
 
-        isRefreshing = true;
-
-        // Delete the old backend session if the endpoint is available
-        const oldSessionId = astraSessionId;
-
-        try {
-            await fetch(
-                API_BASE + "/api/session/" + encodeURIComponent(oldSessionId),
-                {
-                    method: "DELETE",
-                    keepalive: true
-                }
-            );
-        } catch (error) {
-            console.log("Session cleanup:", error);
-        }
-
-        // Delete browser-side conversation data
-        sessionStorage.removeItem("astra_session_id");
-        sessionStorage.removeItem("astra_conversation");
-        sessionStorage.removeItem("astra_draft");
-
-        // Reload with a new session
-        window.location.reload();
-
-    }, IDLE_REFRESH_TIME);
+    sessionStorage.removeItem("astra_session_id");
+    sessionStorage.removeItem("astra_conversation");
+    sessionStorage.removeItem("astra_draft");
+    window.location.reload();
+  },IDLE_REFRESH_TIME);
 }
 
-/* RESET TIMER WHEN USER INTERACTS */
-[
-    "mousemove",
-    "mousedown",
-    "keydown",
-    "touchstart",
-    "scroll",
-    "click",
-    "input"
-].forEach(function(eventName) {
-    document.addEventListener(eventName, resetIdleRefreshTimer, {
-        passive: true
-    });
+["mousemove","mousedown","keydown","touchstart","scroll","click","input"]
+.forEach(eventName => {
+  document.addEventListener(eventName,resetIdleRefreshTimer,{passive:true});
 });
 
-/* MARKDOWN CONFIGURATION */
+/* MARKDOWN */
 if (window.marked) {
-    marked.setOptions({
-        breaks: true,
-        gfm: true
-    });
+  marked.setOptions({breaks:true,gfm:true});
 }
 
-/* SAFE HTML */
 function escapeHTML(text) {
-    return String(text).replace(/[&<>"']/g, function(char) {
-        return {
-            "&": "&amp;",
-            "<": "&lt;",
-            ">": "&gt;",
-            '"': "&quot;",
-            "'": "&#039;"
-        }[char];
-    });
+  return String(text).replace(/[&<>"']/g,char => ({
+    "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
+  })[char]);
 }
 
 function renderAssistantText(text) {
-    let html;
-
-    if (window.marked && window.DOMPurify) {
-        html = marked.parse(text);
-        html = DOMPurify.sanitize(html, {
-            USE_PROFILES: { html: true }
-        });
-    } else {
-        html = escapeHTML(text).replace(/\n/g, "<br>");
-    }
-
-    return html;
+  if (window.marked && window.DOMPurify) {
+    return DOMPurify.sanitize(marked.parse(text),{
+      USE_PROFILES:{html:true}
+    });
+  }
+  return escapeHTML(text).replace(/\n/g,"<br>");
 }
 
 /* ADD MESSAGE */
-function addMessage(text, type) {
-    if (welcome) {
-        welcome.style.display = "none";
-    }
+function addMessage(text,type) {
+  if (welcome) welcome.style.display="none";
 
-    const message = document.createElement("div");
-    message.className = "message " + type;
+  const message=document.createElement("div");
+  message.className="message "+type;
 
-    const bubble = document.createElement("div");
-    bubble.className = "bubble";
+  const bubble=document.createElement("div");
+  bubble.className="bubble";
 
-    if (type === "assistant") {
-        bubble.innerHTML = renderAssistantText(text);
-    } else {
-        bubble.textContent = text;
-    }
+  if (type==="assistant") bubble.innerHTML=renderAssistantText(text);
+  else bubble.textContent=text;
 
-    message.appendChild(bubble);
-    chat.appendChild(message);
+  message.appendChild(bubble);
+  chat.appendChild(message);
+  chat.scrollTop=chat.scrollHeight;
 
-    chat.scrollTop = chat.scrollHeight;
-
-    if (type === "assistant" && window.MathJax && MathJax.typesetPromise) {
-        MathJax.typesetPromise([bubble]).catch(function(error) {
-            console.error("Math rendering error:", error);
-        });
-    }
+  if (type==="assistant" && window.MathJax && MathJax.typesetPromise) {
+    MathJax.typesetPromise([bubble]).catch(console.error);
+  }
 }
 
-/* CONVERSATION MEMORY */
-function rememberMessage(role, content) {
-    conversationHistory.push({
-        role: role,
-        content: content
-    });
-
-    conversationHistory = conversationHistory.slice(-30);
+/* MEMORY */
+function rememberMessage(role,content) {
+  conversationHistory.push({role,content});
+  conversationHistory=conversationHistory.slice(-30);
 }
 
 /* CLEAR CHAT */
 function clearChatScreen() {
-    chat.querySelectorAll(".message, .typing").forEach(function(element) {
-        element.remove();
-    });
-
-    if (welcome) {
-        welcome.style.display = "flex";
-    }
+  chat.querySelectorAll(".message,.typing").forEach(el=>el.remove());
+  if (welcome) welcome.style.display="flex";
 }
 
 /* BACKEND STATUS */
 async function checkBackend() {
-    try {
-        const response = await fetch(API_BASE + "/health");
-
-        if (!response.ok) {
-            throw new Error("Backend unavailable");
-        }
-
-        const data = await response.json();
-
-        statusText.textContent =
-            data.gemini === false ? "AI KEY MISSING" : "SYSTEM ONLINE";
-
-    } catch (error) {
-        statusText.textContent = "SYSTEM OFFLINE";
-        console.error("Backend health check:", error);
-    }
+  try {
+    const response=await fetch(API_BASE+"/health");
+    if (!response.ok) throw new Error("Backend unavailable");
+    const data=await response.json();
+    statusText.textContent=data.gemini===false ? "AI KEY MISSING":"SYSTEM ONLINE";
+  } catch(error) {
+    statusText.textContent="SYSTEM OFFLINE";
+    console.error("Backend health:",error);
+  }
 }
 
-/* MILITARY LOADING ANIMATION */
+/* LOADER */
 function createTyping() {
-    const missions = [
-        { name: "SU-30MKI AIR PATROL", icon: "✈️", type: "aircraft" },
-        { name: "RAFALE FIGHTER PATROL", icon: "🛩️", type: "aircraft" },
-        { name: "INDIAN NAVY FLEET", icon: "🚢", type: "warship" },
-        { name: "AIR DEFENCE MISSION", icon: "🛫", type: "aircraft" }
-    ];
+  const missions=[
+    {name:"SU-30MKI AIR PATROL",icon:"✈️",type:"aircraft"},
+    {name:"RAFALE FIGHTER PATROL",icon:"🛩️",type:"aircraft"},
+    {name:"INDIAN NAVY FLEET",icon:"🚢",type:"warship"},
+    {name:"AIR DEFENCE MISSION",icon:"🛫",type:"aircraft"}
+  ];
 
-    const mission = missions[Math.floor(Math.random() * missions.length)];
-    const typing = document.createElement("div");
-    typing.className = "typing";
+  const mission=missions[Math.floor(Math.random()*missions.length)];
+  const typing=document.createElement("div");
+  typing.className="typing";
 
-    typing.innerHTML = `
-        <div class="mission-loader">
-            <div class="mission-heading">
-                <span>ASTRA COMMAND CENTRE</span>
-                <span class="mission-live">● LIVE MISSION</span>
-            </div>
-            <div class="mission-track">
-                <div class="mission-vehicle ${mission.type}">
-                    <span class="mission-icon">${mission.icon}</span>
-                    <span class="mission-name">${mission.name}</span>
-                </div>
-            </div>
-            <div class="mission-footer">
-                <span>${mission.name}</span>
-                <span>AI PROCESSING...</span>
-            </div>
-            <div class="mission-progress"></div>
+  typing.innerHTML=`
+    <div class="mission-loader">
+      <div class="mission-heading">
+        <span>ASTRA COMMAND CENTRE</span>
+        <span class="mission-live">● LIVE MISSION</span>
+      </div>
+      <div class="mission-track">
+        <div class="mission-vehicle ${mission.type}">
+          <span class="mission-icon">${mission.icon}</span>
+          <span class="mission-name">${mission.name}</span>
         </div>
-    `;
+      </div>
+      <div class="mission-footer">
+        <span>${mission.name}</span>
+        <span>AI PROCESSING...</span>
+      </div>
+      <div class="mission-progress"></div>
+    </div>`;
 
-    chat.appendChild(typing);
-    chat.scrollTop = chat.scrollHeight;
-
-    return typing;
+  chat.appendChild(typing);
+  chat.scrollTop=chat.scrollHeight;
+  return typing;
 }
 
 /* SEND MESSAGE */
 async function sendMessage() {
-    const message = input.value.trim();
+  const message=input.value.trim();
+  if (!message || isSending) return;
 
-    if (!message || isSending) return;
+  isSending=true;
+  resetIdleRefreshTimer();
 
-    isSending = true;
-    resetIdleRefreshTimer();
+  addMessage(message,"user");
+  rememberMessage("user",message);
 
-    addMessage(message, "user");
-    rememberMessage("user", message);
+  input.value="";
+  sendButton.disabled=true;
+  input.disabled=true;
 
-    input.value = "";
-    sendButton.disabled = true;
-    input.disabled = true;
+  const typing=createTyping();
 
-    const typing = createTyping();
+  try {
+    const response=await fetch(API_BASE+"/api/chat",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({
+        message,
+        history:conversationHistory.slice(0,-1),
+        session_id:astraSessionId
+      })
+    });
 
+    let data;
     try {
-        const response = await fetch(API_BASE + "/api/chat", {
-            method: "POST",
-            headers: {
-                "Content-Type": "application/json"
-            },
-            body: JSON.stringify({
-                message: message,
-                history: conversationHistory.slice(0, -1),
-                session_id: astraSessionId
-            })
-        });
-
-        let data;
-
-        try {
-            data = await response.json();
-        } catch {
-            throw new Error("The server returned an invalid response.");
-        }
-
-        if (!response.ok) {
-            throw new Error(
-                typeof data.detail === "string"
-                    ? data.detail
-                    : "ASTRA request failed. HTTP " + response.status
-            );
-        }
-
-        const answer =
-            typeof data.reply === "string" && data.reply.trim()
-                ? data.reply.trim()
-                : "ASTRA did not return a response.";
-
-        addMessage(answer, "assistant");
-        rememberMessage("assistant", answer);
-
-    } catch (error) {
-        console.error("ASTRA chat error:", error);
-
-        addMessage(
-            "Connection error.\n\n" + error.message,
-            "assistant"
-        );
-
-        statusText.textContent = "CONNECTION ERROR";
-
-    } finally {
-        typing.remove();
-
-        sendButton.disabled = false;
-        input.disabled = false;
-        isSending = false;
-
-        input.focus();
-
-        // Begin a fresh five-minute inactivity period
-        resetIdleRefreshTimer();
+      data=await response.json();
+    } catch {
+      throw new Error("The server returned an invalid response.");
     }
+
+    if (!response.ok) {
+      throw new Error(typeof data.detail==="string"
+        ? data.detail
+        : "ASTRA request failed. HTTP "+response.status);
+    }
+
+    const answer=typeof data.reply==="string" && data.reply.trim()
+      ? data.reply.trim()
+      : "ASTRA did not return a response.";
+
+    addMessage(answer,"assistant");
+    rememberMessage("assistant",answer);
+
+  } catch(error) {
+    console.error("ASTRA chat error:",error);
+    addMessage("Connection error.\n\n"+error.message,"assistant");
+    statusText.textContent="CONNECTION ERROR";
+
+  } finally {
+    typing.remove();
+    sendButton.disabled=false;
+    input.disabled=false;
+    isSending=false;
+    input.focus();
+    resetIdleRefreshTimer();
+  }
 }
 
 /* NEW CHAT */
-newChatButton.addEventListener("click", async function() {
-    if (isSending) return;
+newChatButton.addEventListener("click",async function() {
+  if (isSending) return;
 
-    const oldSessionId = astraSessionId;
+  const confirmation=confirm(
+    "Start a new temporary chat?\n\nYour current temporary memory will be cleared."
+  );
+  if (!confirmation) return;
 
-    const confirmation = confirm(
-        "Start a new temporary chat?\n\nYour current temporary memory will be cleared."
-    );
+  const oldSessionId=astraSessionId;
 
-    if (!confirmation) return;
+  try {
+    await fetch(API_BASE+"/api/session/"+encodeURIComponent(oldSessionId),{
+      method:"DELETE"
+    });
+  } catch(error) {
+    console.log("Could not clear old server session:",error);
+  }
 
-    try {
-        await fetch(
-            API_BASE + "/api/session/" + encodeURIComponent(oldSessionId),
-            { method: "DELETE" }
-        );
-    } catch (error) {
-        console.log("Could not clear old server session:", error);
-    }
+  astraSessionId=createSessionId();
+  sessionStorage.setItem("astra_session_id",astraSessionId);
 
-    astraSessionId = createSessionId();
-    sessionStorage.setItem("astra_session_id", astraSessionId);
-
-    conversationHistory = [];
-    clearChatScreen();
-
-    statusText.textContent = "SYSTEM ONLINE";
-    input.focus();
-
-    resetIdleRefreshTimer();
+  conversationHistory=[];
+  clearChatScreen();
+  statusText.textContent="SYSTEM ONLINE";
+  input.focus();
+  resetIdleRefreshTimer();
 });
 
-/* SEND BUTTON */
-sendButton.addEventListener("click", sendMessage);
+/* EVENTS */
+sendButton.addEventListener("click",sendMessage);
 
-/* ENTER KEY */
-input.addEventListener("keydown", function(event) {
-    if (event.key === "Enter") {
-        event.preventDefault();
-        sendMessage();
-    }
+input.addEventListener("keydown",event=>{
+  if (event.key==="Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
 });
 
-/* START ASTRA */
+/* START */
 checkBackend();
-input.focus();
 resetIdleRefreshTimer();
-
 </script>
 
 </body>
