@@ -4,42 +4,63 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>ASTRA | AI Command Centre</title>
+
 <script>
-window.MathJax={tex:{inlineMath:[['\\(','\\)'],['$','$']],displayMath:[['\\[','\\]'],['$$','$$']]},startup:{typeset:false}};
+window.MathJax = {
+  tex: { inlineMath: [['\\(','\\)'], ['$','$']], displayMath: [['\\[','\\]'], ['$$','$$']], processEscapes: true },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre','code'] },
+  startup: { typeset: false }
+};
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js"></script>
+
 <style>
 :root{--gold:#f5c84b;--gold2:#ffe68a;--green:#031607;--panel:#061b0b;--line:#d5a92d;--white:#f7f5e9}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020803;color:var(--white);font-family:Arial,Helvetica,sans-serif}
-button{font:inherit}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#020803;color:var(--white);font-family:Arial,Helvetica,sans-serif}button{font:inherit}
 #home{width:100%;min-height:100vh;position:relative;background:#031006;overflow:hidden}
 .hero-image{display:block;width:100%;height:auto;user-select:none}
 .hotspot{position:absolute;border:0;background:transparent;cursor:pointer;border-radius:30px;z-index:3}
 .hotspot:focus-visible{outline:3px solid #fff;outline-offset:3px}
 #startHotspot{left:40.3%;top:36.3%;width:19.2%;height:7.6%}
 #topDownloadHotspot{right:1.2%;top:1.2%;width:11.2%;height:5.3%}
-#bottomDownloadHotspot{right:2.0%;top:80.4%;width:21.0%;height:9.3%}
-#learnHotspot{left:2.8%;top:87.0%;width:9.0%;height:4.0%}
+#bottomDownloadHotspot{right:2%;top:80.4%;width:21%;height:9.3%}
+#learnHotspot{left:2.8%;top:87%;width:9%;height:4%}
 #homeNav{position:absolute;top:0;left:0;width:100%;height:8.2%;display:flex;justify-content:flex-end;gap:2.1%;padding-right:13%;z-index:2}
 .nav-hotspot{height:100%;width:6.4%;border:0;background:transparent;cursor:pointer}
 #chatView{display:none;min-height:100vh;background:radial-gradient(circle at 50% 0%,#172a13,#030904 58%);padding:18px}
-.chat-app{max-width:1200px;height:calc(100vh - 36px);min-height:560px;margin:auto;border:1px solid #6f612e;border-radius:16px;overflow:hidden;background:rgba(4,14,7,.97);display:flex;flex-direction:column;box-shadow:0 20px 70px #000}
-.chat-header{height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #65552a;background:#061309}
-.chat-brand{display:flex;align-items:center;gap:13px}.chat-brand img{width:48px;height:48px;object-fit:contain}.chat-brand strong{font-family:Georgia,serif;font-size:27px;letter-spacing:3px;color:#f4d36d}.chat-brand small{display:block;color:#d5b84f;letter-spacing:2px;font-size:10px}
-.header-actions{display:flex;gap:9px;align-items:center}.gold-button,.plain-button{border:1px solid #d5ae3f;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer}.gold-button{background:linear-gradient(#ffe27a,#d9a928);color:#111}.plain-button{background:#102114;color:#f4e4aa}
-#chatStatus{font-size:12px;color:#8ed39b}
-.chat-log{flex:1;overflow:auto;padding:28px 24px}.welcome-chat{text-align:center;margin:auto;max-width:650px;padding:45px 15px}.welcome-chat img{width:100px;height:100px;object-fit:contain}.welcome-chat h1{font-family:Georgia,serif;color:#f4d36d;font-size:42px;letter-spacing:6px;margin:12px 0}.welcome-chat p{color:#b8c0b2;line-height:1.7}
-.message{display:flex;margin:0 0 20px}.message.user{justify-content:flex-end}.bubble{max-width:85%;padding:14px 17px;border-radius:12px;line-height:1.65;overflow-wrap:anywhere}.user .bubble{background:#27432b;border:1px solid #55734b}.assistant .bubble{background:#101e13;border:1px solid #354b32;border-left:3px solid #d1ae4a}.assistant .bubble h1,.assistant .bubble h2,.assistant .bubble h3{color:#f0d16c}.assistant .bubble a{color:#f0d16c}.assistant .bubble pre{overflow:auto;background:#020803;padding:12px;border-radius:8px}.assistant .bubble code{color:#e9d58f}.assistant .bubble table{border-collapse:collapse}.assistant .bubble td,.assistant .bubble th{border:1px solid #506047;padding:7px}
-.typing{color:#e8d17b;padding:10px}.input-area{display:flex;gap:10px;padding:14px;border-top:1px solid #4a482d;background:#071109}.input-area input{flex:1;min-width:0;height:52px;padding:0 15px;border-radius:9px;border:1px solid #536044;background:#0b160d;color:white;font-size:16px;outline:none}.input-area input:focus{border-color:#e2c15b}.input-area button{min-width:90px}
-@media(max-width:700px){.chat-app{height:calc(100dvh - 20px);min-height:0}.chat-header{padding:0 10px;height:68px}.chat-brand img{width:38px;height:38px}.chat-brand strong{font-size:20px}.chat-brand small{font-size:8px}.header-actions{gap:5px}#chatStatus{display:none}.gold-button,.plain-button{padding:9px 10px;font-size:11px}.chat-log{padding:18px 12px}.bubble{max-width:96%;font-size:14px}.input-area{padding:9px}.input-area input{height:48px;font-size:14px}.input-area button{min-width:68px}}
+.chat-app{max-width:1450px;height:calc(100vh - 36px);min-height:560px;margin:auto;border:1px solid #6f612e;border-radius:16px;overflow:hidden;background:rgba(4,14,7,.97);display:flex;flex-direction:column;box-shadow:0 20px 70px #000;position:relative}
+.chat-header{min-height:76px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;border-bottom:1px solid #65552a;background:#061309;gap:12px}
+.chat-brand{display:flex;align-items:center;gap:13px;flex-shrink:0}.chat-brand img{width:48px;height:48px;object-fit:contain}.chat-brand strong{font-family:Georgia,serif;font-size:27px;letter-spacing:3px;color:#f4d36d}.chat-brand small{display:block;color:#d5b84f;letter-spacing:2px;font-size:10px}
+.header-actions{display:flex;gap:9px;align-items:center}.gold-button,.plain-button{border:1px solid #d5ae3f;border-radius:9px;padding:10px 15px;font-weight:bold;cursor:pointer;text-decoration:none;white-space:nowrap}.gold-button{background:linear-gradient(#ffe27a,#d9a928);color:#111}.plain-button{background:#102114;color:#f4e4aa}
+#chatStatus{font-size:12px;color:#8ed39b;white-space:nowrap}
+.latest-info-bar{min-height:48px;padding:9px 15px;display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;text-align:center;background:linear-gradient(90deg,#10170f,#1b2417,#10170f);border-bottom:1px solid #514526;color:#c4cbbb;font-size:12px}
+.latest-info-bar strong{color:#e5c45b;letter-spacing:1px}.latest-info-bar .example{color:#e5d39a;font-weight:bold}
+.chat-log{flex:1;overflow:auto;padding:28px 24px;position:relative}
+.welcome-chat{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;margin:auto;max-width:650px;padding:30px 15px}.welcome-chat img{width:120px;height:120px;object-fit:contain;filter:drop-shadow(0 8px 18px #b18b3030)}.welcome-chat h1{font-family:Georgia,serif;color:#f4d36d;font-size:42px;letter-spacing:6px;margin:12px 0}.welcome-chat .tagline{color:#d5b84f;letter-spacing:3px;font-size:11px;margin-bottom:12px}.welcome-chat p{color:#b8c0b2;line-height:1.7}
+.message{display:flex;margin:0 0 25px;animation:messageIn .2s ease}.message.user{justify-content:flex-end}
+@keyframes messageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+.bubble{max-width:85%;padding:15px 18px;border-radius:12px;line-height:1.7;overflow-wrap:anywhere;font-size:15px}
+.user .bubble{background:#27432b;border:1px solid #55734b}.assistant .bubble{background:#101e13;border:1px solid #354b32;border-left:3px solid #d1ae4a;color:#e8eadf}
+.assistant .bubble h1,.assistant .bubble h2,.assistant .bubble h3,.assistant .bubble h4{color:#f0d16c;margin:16px 0 9px}.assistant .bubble p{margin:0 0 12px}.assistant .bubble p:last-child{margin-bottom:0}.assistant .bubble ul,.assistant .bubble ol{padding-left:24px}.assistant .bubble li{margin:5px 0}.assistant .bubble strong{color:#f0d16c}.assistant .bubble a{color:#f0d16c}.assistant .bubble blockquote{border-left:3px solid var(--gold);padding:8px 13px;margin:12px 0;background:#f5c84b0d}.assistant .bubble pre{overflow:auto;background:#020803;padding:12px;border-radius:8px;margin:12px 0}.assistant .bubble code{color:#e9d58f;background:#020803;padding:2px 5px;border-radius:4px}.assistant .bubble pre code{background:transparent;padding:0}.assistant .bubble table{border-collapse:collapse;width:100%;margin:12px 0}.assistant .bubble td,.assistant .bubble th{border:1px solid #506047;padding:7px;text-align:left}.assistant .bubble th{color:#f0d16c;background:#172318}.assistant .bubble mjx-container{color:#f5edcf!important;max-width:100%}.assistant .bubble mjx-container[display="true"]{display:block;overflow-x:auto;padding:10px 5px;background:#0003;border-radius:7px}
+.message.assistant:before{content:"ASTRA";font-size:9px;letter-spacing:1.5px;color:#a99758;position:absolute;transform:translateY(-15px);margin-left:4px}
+.typing{display:block;width:100%;max-width:650px;margin:0 0 22px;color:#aab39f;animation:messageIn .2s ease}
+.mission-loader{width:100%;padding:15px 17px;overflow:hidden;background:linear-gradient(100deg,#0d170ffe,#192518fa,#0d170ffe);border:1px solid #52613e;border-radius:13px;box-shadow:0 0 22px #74994b1f}
+.mission-heading,.mission-footer{display:flex;justify-content:space-between;align-items:center;gap:10px}.mission-heading{margin-bottom:13px;color:#d4b96a;font-size:10px;letter-spacing:1.8px;font-weight:700}.mission-live{color:#72d68d;white-space:nowrap;animation:missionPulse 1.2s infinite}
+.mission-track{height:65px;position:relative;overflow:hidden;border-bottom:1px solid #46543b;background:repeating-linear-gradient(90deg,transparent 0 38px,#c5a75b14 39px 40px)}.mission-track:before{content:"";position:absolute;left:0;right:0;top:31px;border-top:1px dashed #c5a75b33}
+.mission-vehicle{position:absolute;left:-130px;top:7px;z-index:1;display:flex;align-items:center;gap:9px;white-space:nowrap;animation:astraMissionMove 5s linear infinite;filter:drop-shadow(0 0 8px #dcbe6466)}.mission-vehicle.aircraft{animation-duration:4.2s}.mission-vehicle.warship{top:10px;animation-duration:7s}.mission-icon{font-size:35px;line-height:1}.mission-name{color:#e4d39b;font-size:9px;letter-spacing:1px}
+@keyframes astraMissionMove{from{left:-130px}to{left:calc(100% + 130px)}}@keyframes missionPulse{50%{opacity:.35}}
+.mission-progress{height:3px;margin-top:12px;overflow:hidden;border-radius:5px;background:#283427}.mission-progress:after{content:"";display:block;width:35%;height:100%;background:#c5a75b;box-shadow:0 0 10px #c5a75b;animation:missionProgress 1.7s ease-in-out infinite}@keyframes missionProgress{from{transform:translateX(-110%)}to{transform:translateX(310%)}}
+.input-area{display:flex;gap:10px;padding:14px;border-top:1px solid #4a482d;background:#071109}.input-area input{flex:1;min-width:0;height:52px;padding:0 15px;border-radius:9px;border:1px solid #536044;background:#0b160d;color:white;font-size:16px;outline:none}.input-area input:focus{border-color:#e2c15b}.input-area button{min-width:90px}.input-area button:disabled{opacity:.5;cursor:not-allowed}
+@media(max-width:700px){#chatView{padding:0}.chat-app{height:100vh;height:100dvh;min-height:0;border-radius:0}.chat-header{padding:0 9px;min-height:68px}.chat-brand{gap:7px}.chat-brand img{width:38px;height:38px}.chat-brand strong{font-size:20px}.chat-brand small{font-size:8px;letter-spacing:1px}.header-actions{gap:5px}#chatStatus{display:none}.gold-button,.plain-button{padding:9px 9px;font-size:10px}.latest-info-bar{font-size:10px;gap:5px;padding:8px}.chat-log{padding:18px 12px}.bubble{max-width:96%;font-size:14px}.welcome-chat img{width:95px;height:95px}.welcome-chat h1{font-size:35px}.input-area{padding:9px}.input-area input{height:48px;font-size:14px}.input-area button{min-width:68px}.mission-loader{padding:12px}.mission-track{height:55px}.mission-icon{font-size:29px}.mission-footer{font-size:9px}}
 </style>
 </head>
 <body>
+
+<!-- HOMEPAGE: the supplied 2026 artwork is kept as the exact first screen. -->
 <main id="home" aria-label="ASTRA AI Command Centre homepage">
   <img class="hero-image" src="./astra-home-2026.webp" alt="ASTRA AI Command Centre 2026 homepage design">
-  <!-- Invisible clickable areas sit over the matching controls in the supplied reference artwork. -->
   <div id="homeNav" aria-label="Homepage navigation">
     <button class="nav-hotspot" type="button" aria-label="Home" data-scroll="home"></button>
     <button class="nav-hotspot" type="button" aria-label="Features" data-scroll="features"></button>
@@ -52,25 +73,35 @@ button{font:inherit}
   <button class="hotspot" id="learnHotspot" aria-label="Learn more" title="Learn more"></button>
 </main>
 
+<!-- EXISTING ASTRA CHAT: retained and enhanced; opened by Start Chatting. -->
 <section id="chatView" aria-label="ASTRA chat">
   <div class="chat-app">
     <header class="chat-header">
       <div class="chat-brand">
         <img src="./logo.png" alt="OCA logo">
-        <div><strong>ASTRA</strong><small>AI COMMAND CENTRE</small></div>
+        <div><strong>ASTRA</strong><small>OCA • NDA PREPARATION AI</small></div>
       </div>
       <div class="header-actions">
         <span id="chatStatus">CONNECTING...</span>
-        <a class="gold-button" href="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk">DOWNLOAD APP</a>
-        <button class="plain-button" id="newChatButton">New Chat</button>
+        <a class="gold-button" href="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk">📲 DOWNLOAD APP</a>
+        <button class="plain-button" id="newChatButton">+ New Chat</button>
         <button class="plain-button" id="homeButton">Home</button>
       </div>
     </header>
+
+    <div class="latest-info-bar">
+      <span>🌐</span><strong>WANT LATEST INFORMATION?</strong>
+      <span>Add the word</span><b class="example">"LATEST"</b>
+      <span>to your question to request the latest updates.</span>
+      <b class="example">Example: "Tell me the latest news about Indian Navy"</b>
+    </div>
+
     <div class="chat-log" id="chatLog">
       <div class="welcome-chat" id="chatWelcome">
         <img src="./logo.png" alt="OCA emblem">
         <h1>ASTRA</h1>
-        <p>Your intelligent AI assistant for NDA preparation, mathematics, GAT, current affairs, defence knowledge and learning. Ask me anything to get started.</p>
+        <div class="tagline">NDA PREPARATION AI</div>
+        <p>Your intelligent academic assistant for NDA preparation, mathematics, GAT, current affairs and defence studies. Ask me anything to get started.</p>
       </div>
     </div>
     <div class="input-area">
@@ -81,29 +112,235 @@ button{font:inherit}
 </section>
 
 <script>
-const API_BASE="https://astra-backend-2hac.onrender.com";
-const APK_URL="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk";
-const home=document.getElementById("home"),chatView=document.getElementById("chatView");
-const chatLog=document.getElementById("chatLog"),input=document.getElementById("messageInput");
-const sendButton=document.getElementById("sendButton"),statusEl=document.getElementById("chatStatus");
-let sessionId=sessionStorage.getItem("astra_session_id");
-if(!sessionId){sessionId=(crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random());sessionStorage.setItem("astra_session_id",sessionId)}
-let history=[],busy=false;
+const API_BASE = "https://astra-backend-2hac.onrender.com";
+const APK_URL = "https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk";
+const home = document.getElementById("home");
+const chatView = document.getElementById("chatView");
+const chatLog = document.getElementById("chatLog");
+const input = document.getElementById("messageInput");
+const sendButton = document.getElementById("sendButton");
+const statusEl = document.getElementById("chatStatus");
 
-function openChat(){home.style.display="none";chatView.style.display="block";input.focus();checkHealth()}
-function openHome(){chatView.style.display="none";home.style.display="block"}
-document.getElementById("startHotspot").addEventListener("click",openChat);
-document.getElementById("homeButton").addEventListener("click",openHome);
-document.getElementById("learnHotspot").addEventListener("click",openChat);
-document.querySelectorAll(".nav-hotspot").forEach(b=>b.addEventListener("click",()=>{const key=b.dataset.scroll;if(key==="home")window.scrollTo({top:0,behavior:"smooth"});else if(key==="features"||key==="examples"||key==="about")openChat()}));
-async function checkHealth(){try{const r=await fetch(API_BASE+"/health");if(!r.ok)throw Error();const d=await r.json();statusEl.textContent=d.gemini===false?"AI KEY MISSING":"SYSTEM ONLINE"}catch(e){statusEl.textContent="SYSTEM OFFLINE"}}
-function safeRender(text){if(window.marked&&window.DOMPurify)return DOMPurify.sanitize(marked.parse(text,{breaks:true,gfm:true}));const d=document.createElement("div");d.textContent=text;return d.innerHTML.replace(/\n/g,"<br>")}
-function addMessage(text,role){document.getElementById("chatWelcome")?.remove();const row=document.createElement("div");row.className="message "+role;const b=document.createElement("div");b.className="bubble";if(role==="assistant")b.innerHTML=safeRender(text);else b.textContent=text;row.appendChild(b);chatLog.appendChild(row);chatLog.scrollTop=chatLog.scrollHeight;if(role==="assistant"&&window.MathJax?.typesetPromise)MathJax.typesetPromise([b]).catch(()=>{})}
-function addTyping(){const el=document.createElement("div");el.className="typing";el.textContent="✦ ASTRA is processing your request...";chatLog.appendChild(el);chatLog.scrollTop=chatLog.scrollHeight;return el}
-async function sendMessage(){const q=input.value.trim();if(!q||busy)return;busy=true;addMessage(q,"user");history.push({role:"user",content:q});input.value="";sendButton.disabled=true;input.disabled=true;const typing=addTyping();try{const r=await fetch(API_BASE+"/api/chat",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:history.slice(0,-1),session_id:sessionId})});const data=await r.json();if(!r.ok)throw Error(data.detail||"ASTRA request failed.");const answer=(data.reply||"ASTRA did not return a response.").trim();addMessage(answer,"assistant");history.push({role:"assistant",content:answer});history=history.slice(-30)}catch(e){addMessage("Connection error: "+e.message,"assistant")}finally{typing.remove();busy=false;sendButton.disabled=false;input.disabled=false;input.focus()}}
-sendButton.addEventListener("click",sendMessage);
-input.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();sendMessage()}});
-document.getElementById("newChatButton").addEventListener("click",async()=>{if(busy)return;if(!confirm("Start a new chat and clear temporary memory?"))return;try{await fetch(API_BASE+"/api/session/"+encodeURIComponent(sessionId),{method:"DELETE"})}catch(e){}sessionId=crypto.randomUUID?crypto.randomUUID():String(Date.now())+Math.random();sessionStorage.setItem("astra_session_id",sessionId);history=[];chatLog.innerHTML='<div class="welcome-chat" id="chatWelcome"><img src="./logo.png" alt="OCA emblem"><h1>ASTRA</h1><p>Your intelligent AI assistant for NDA preparation, mathematics, GAT, current affairs, defence knowledge and learning. Ask me anything to get started.</p></div>'});
+function createSessionId() {
+  if (window.crypto && crypto.randomUUID) return crypto.randomUUID();
+  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, c => {
+    const r = Math.random() * 16 | 0, v = c === "x" ? r : (r & 3 | 8);
+    return v.toString(16);
+  });
+}
+let sessionId = sessionStorage.getItem("astra_session_id");
+if (!sessionId) {
+  sessionId = createSessionId();
+  sessionStorage.setItem("astra_session_id", sessionId);
+}
+let history = [];
+let busy = false;
+let idleTimer = null;
+let isRefreshing = false;
+const IDLE_REFRESH_TIME = 5 * 60 * 1000;
+
+function openChat() {
+  home.style.display = "none";
+  chatView.style.display = "block";
+  checkHealth();
+  input.focus();
+  resetIdleTimer();
+}
+function openHome() {
+  chatView.style.display = "none";
+  home.style.display = "block";
+}
+document.getElementById("startHotspot").addEventListener("click", openChat);
+document.getElementById("homeButton").addEventListener("click", openHome);
+
+/* Homepage nav and Learn More hotspots take visitors into the relevant chat/features experience. */
+document.getElementById("learnHotspot").addEventListener("click", openChat);
+document.querySelectorAll(".nav-hotspot").forEach(button => {
+  button.addEventListener("click", () => {
+    const key = button.dataset.scroll;
+    if (key === "home") window.scrollTo({top: 0, behavior: "smooth"});
+    else openChat();
+  });
+});
+
+async function checkHealth() {
+  try {
+    const response = await fetch(API_BASE + "/health");
+    if (!response.ok) throw new Error("Backend unavailable");
+    const data = await response.json();
+    statusEl.textContent = data.gemini === false ? "AI KEY MISSING" : "SYSTEM ONLINE";
+  } catch (error) {
+    statusEl.textContent = "SYSTEM OFFLINE";
+  }
+}
+
+function safeRender(text) {
+  if (window.marked && window.DOMPurify) {
+    const html = marked.parse(text, {breaks: true, gfm: true});
+    return DOMPurify.sanitize(html, {USE_PROFILES: {html: true}});
+  }
+  const div = document.createElement("div");
+  div.textContent = text;
+  return div.innerHTML.replace(/\n/g, "<br>");
+}
+
+function addMessage(text, role) {
+  document.getElementById("chatWelcome")?.remove();
+  const row = document.createElement("div");
+  row.className = "message " + role;
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  if (role === "assistant") bubble.innerHTML = safeRender(text);
+  else bubble.textContent = text;
+  row.appendChild(bubble);
+  chatLog.appendChild(row);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  if (role === "assistant" && window.MathJax?.typesetPromise) {
+    MathJax.typesetPromise([bubble]).catch(error => console.error("MathJax:", error));
+  }
+}
+
+function addTyping() {
+  const missions = [
+    {name: "SU-30MKI AIR PATROL", icon: "✈️", type: "aircraft"},
+    {name: "RAFALE FIGHTER PATROL", icon: "🛩️", type: "aircraft"},
+    {name: "INDIAN NAVY FLEET", icon: "🚢", type: "warship"},
+    {name: "AIR DEFENCE MISSION", icon: "🛫", type: "aircraft"}
+  ];
+  const mission = missions[Math.floor(Math.random() * missions.length)];
+  const el = document.createElement("div");
+  el.className = "typing";
+  el.innerHTML = `
+    <div class="mission-loader">
+      <div class="mission-heading"><span>ASTRA COMMAND CENTRE</span><span class="mission-live">● LIVE MISSION</span></div>
+      <div class="mission-track"><div class="mission-vehicle ${mission.type}">
+        <span class="mission-icon">${mission.icon}</span><span class="mission-name">${mission.name}</span>
+      </div></div>
+      <div class="mission-footer"><span>${mission.name}</span><span>AI PROCESSING...</span></div>
+      <div class="mission-progress"></div>
+    </div>`;
+  chatLog.appendChild(el);
+  chatLog.scrollTop = chatLog.scrollHeight;
+  return el;
+}
+
+function resetIdleTimer() {
+  clearTimeout(idleTimer);
+  if (isRefreshing) return;
+  idleTimer = setTimeout(async () => {
+    if (busy) {
+      resetIdleTimer();
+      return;
+    }
+    isRefreshing = true;
+    const oldSessionId = sessionId;
+    try {
+      await Promise.race([
+        fetch(API_BASE + "/api/session/" + encodeURIComponent(oldSessionId), {
+          method: "DELETE",
+          keepalive: true
+        }),
+        new Promise(resolve => setTimeout(resolve, 1200))
+      ]);
+    } catch (error) {
+      console.warn("Session cleanup:", error);
+    }
+    sessionStorage.removeItem("astra_session_id");
+    sessionStorage.removeItem("astra_conversation");
+    sessionStorage.removeItem("astra_draft");
+    window.location.reload();
+  }, IDLE_REFRESH_TIME);
+}
+
+["mousemove", "mousedown", "keydown", "touchstart", "scroll", "click", "input"].forEach(eventName => {
+  document.addEventListener(eventName, resetIdleTimer, {passive: true});
+});
+
+async function sendMessage() {
+  const question = input.value.trim();
+  if (!question || busy) return;
+
+  busy = true;
+  resetIdleTimer();
+  addMessage(question, "user");
+  history.push({role: "user", content: question});
+  input.value = "";
+  sendButton.disabled = true;
+  input.disabled = true;
+  const typing = addTyping();
+
+  try {
+    const response = await fetch(API_BASE + "/api/chat", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({
+        message: question,
+        history: history.slice(0, -1),
+        session_id: sessionId
+      })
+    });
+    let data;
+    try {
+      data = await response.json();
+    } catch {
+      throw new Error("The server returned an invalid response.");
+    }
+    if (!response.ok) {
+      throw new Error(typeof data.detail === "string" ? data.detail : "ASTRA request failed. HTTP " + response.status);
+    }
+    const answer = typeof data.reply === "string" && data.reply.trim()
+      ? data.reply.trim()
+      : "ASTRA did not return a response.";
+    addMessage(answer, "assistant");
+    history.push({role: "assistant", content: answer});
+    history = history.slice(-30);
+  } catch (error) {
+    console.error("ASTRA chat error:", error);
+    addMessage("Connection error: " + error.message, "assistant");
+    statusEl.textContent = "CONNECTION ERROR";
+  } finally {
+    typing.remove();
+    busy = false;
+    sendButton.disabled = false;
+    input.disabled = false;
+    input.focus();
+    resetIdleTimer();
+  }
+}
+
+sendButton.addEventListener("click", sendMessage);
+input.addEventListener("keydown", event => {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    sendMessage();
+  }
+});
+
+document.getElementById("newChatButton").addEventListener("click", async () => {
+  if (busy) return;
+  if (!confirm("Start a new chat and clear temporary memory?")) return;
+  const oldSessionId = sessionId;
+  try {
+    await fetch(API_BASE + "/api/session/" + encodeURIComponent(oldSessionId), {method: "DELETE"});
+  } catch (error) {
+    console.warn("Could not clear old server session:", error);
+  }
+  sessionId = createSessionId();
+  sessionStorage.setItem("astra_session_id", sessionId);
+  history = [];
+  chatLog.innerHTML = `
+    <div class="welcome-chat" id="chatWelcome">
+      <img src="./logo.png" alt="OCA emblem"><h1>ASTRA</h1>
+      <div class="tagline">NDA PREPARATION AI</div>
+      <p>Your intelligent academic assistant for NDA preparation, mathematics, GAT, current affairs and defence studies. Ask me anything to get started.</p>
+    </div>`;
+  statusEl.textContent = "SYSTEM ONLINE";
+  input.focus();
+  resetIdleTimer();
+});
+
+/* Start a fresh five-minute inactivity window when this page loads. */
+resetIdleTimer();
 </script>
 </body>
 </html>
