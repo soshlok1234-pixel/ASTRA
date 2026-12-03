@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -138,7 +139,6 @@ header {
     gap:18px;
 }
 
-/* ASTRA APP DOWNLOAD BUTTON */
 #downloadAppButton {
     display:inline-flex;
     align-items:center;
@@ -198,27 +198,44 @@ header {
     background:#222c1f;
 }
 
-.command-bar {
-    min-height:44px;
-    padding:0 30px;
+/* LATEST INFORMATION GUIDANCE BAR */
+.latest-info-bar {
+    min-height:58px;
+    padding:10px 25px;
     display:flex;
     align-items:center;
-    gap:25px;
-    background:#0b100b;
-    border-bottom:1px solid #252c24;
+    justify-content:center;
+    gap:12px;
+    flex-wrap:wrap;
+    background:linear-gradient(90deg,#10170f,#1b2417,#10170f);
+    border-bottom:1px solid #394236;
     position:relative;
     z-index:8;
+    text-align:center;
 }
 
-.command-item {
-    color:#687064;
-    font-size:10px;
+.latest-icon {
+    font-size:19px;
+}
+
+.latest-info-title {
+    color:var(--gold);
+    font-size:11px;
+    font-weight:800;
     letter-spacing:1.5px;
-    text-transform:uppercase;
 }
 
-.command-item.active { color:var(--gold); }
-.separator { height:15px; width:1px; background:#323a30; }
+.latest-info-text {
+    color:#c4cbbb;
+    font-size:12px;
+    letter-spacing:.3px;
+}
+
+.latest-example {
+    color:#e5d39a;
+    font-size:12px;
+    font-weight:700;
+}
 
 .chat {
     flex:1;
@@ -542,6 +559,17 @@ header {
     .mission-track { height:55px; }
     .mission-icon { font-size:29px; }
     .mission-footer { font-size:9px; }
+
+    .latest-info-bar {
+        padding:10px 12px;
+        gap:6px;
+    }
+
+    .latest-info-title,
+    .latest-info-text,
+    .latest-example {
+        font-size:10px;
+    }
 }
 
 .input-area {
@@ -628,13 +656,6 @@ header {
 
     #newChatButton { padding:9px 9px; font-size:11px; }
 
-    .command-bar {
-        padding:0 15px;
-        gap:12px;
-        overflow-x:auto;
-    }
-
-    .command-item { font-size:8px; white-space:nowrap; }
     .chat { padding:28px 15px; }
     .bubble { max-width:95%; font-size:15px; }
     .welcome-emblem { width:135px; height:135px; }
@@ -662,8 +683,6 @@ header {
         </div>
 
         <div class="header-right">
-
-            <!-- DOWNLOAD ASTRA ANDROID APP -->
             <a
                 id="downloadAppButton"
                 href="https://github.com/soshlok1234-pixel/ASTRA/raw/refs/heads/main/ASTRA.apk"
@@ -680,18 +699,20 @@ header {
         </div>
     </header>
 
-    <div class="command-bar">
-        <span class="command-item active">ASTRA COMMAND</span>
-        <span class="separator"></span>
-        <span class="command-item">NDA PREPARATION</span>
-        <span class="separator"></span>
-        <span class="command-item">GAT</span>
-        <span class="separator"></span>
-        <span class="command-item">MATHEMATICS</span>
-        <span class="separator"></span>
-        <span class="command-item">CURRENT AFFAIRS</span>
-        <span class="separator"></span>
-        <span class="command-item">DEFENCE</span>
+    <!-- REPLACES THE OLD ASTRA COMMAND / NDA / GAT NAVIGATION -->
+    <div class="latest-info-bar">
+        <span class="latest-icon">🌐</span>
+        <span class="latest-info-title">WANT LATEST INFORMATION?</span>
+        <span class="latest-info-text">
+            Add the word
+        </span>
+        <span class="latest-example">"LATEST"</span>
+        <span class="latest-info-text">
+            to your question to request the latest updates.
+        </span>
+        <span class="latest-example">
+            Example: "Tell me the latest news about Indian Navy"
+        </span>
     </div>
 
     <div class="chat" id="chat">
